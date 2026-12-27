@@ -351,7 +351,7 @@ a{-webkit-tap-highlight-color:transparent;}
 .combo-sign:hover{transform:rotate(-2deg);background:var(--morado-light);}
 .combo-sign svg{width:20px;height:20px;flex-shrink:0;color:var(--morado-vivo);}
 
-/* productos por encargo (Bienestar Íntimo) */
+/* productos por encargo (línea UVA) */
 .category-note{max-width:560px;margin:-6px auto 16px;text-align:center;font-size:.92rem;line-height:1.5;color:var(--morado-vivo-deep);}
 .sub-links{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:22px;}
 .sub-links .chip{text-decoration:none;}
@@ -378,6 +378,7 @@ a{-webkit-tap-highlight-color:transparent;}
 .thumb{aspect-ratio:1/1;background:var(--morado-light);display:flex;align-items:center;justify-content:center;border-bottom:1px solid var(--borde);position:relative;overflow:hidden;}
 .thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .55s ease;}
 .card:hover .thumb img{transform:scale(1.08);}
+.thumb > img[src*="mlstatic"],.product-gallery-main img[src*="mlstatic"]{object-fit:contain;background:#fff;} /* fotos de Mercado Libre: no son cuadradas, se ven enteras */
 .thumb svg{width:38%;height:38%;opacity:.55;stroke:var(--morado-vivo);}
 .badge-sale{position:absolute;top:10px;left:10px;z-index:2;background:var(--dorado);color:var(--negro);font-size:.6rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:100px;box-shadow:0 2px 10px rgba(0,0,0,.25);animation:badgePulse 1.8s ease-in-out infinite;}
 .combo-collage{display:grid;width:100%;height:100%;gap:2px;background:var(--borde);}
@@ -830,9 +831,9 @@ a{-webkit-tap-highlight-color:transparent;}
       </svg>
     </div>
     <div class="promo-text">
-      <span class="promo-tag">Por encargo</span>
+      <span class="promo-tag">Cuidado diario</span>
       <h3>Bienestar íntimo</h3>
-      <p>Copas menstruales, jabones, suelo pélvico y lactancia: lo pedimos para ti.</p>
+      <p>Kits de cuidado íntimo, copas menstruales, suelo pélvico y lactancia.</p>
       <button class="btn promo-btn" type="button">Ver productos</button>
     </div>
   </div>
@@ -1069,8 +1070,8 @@ const SOLD_OUT = new Set([
 const isSoldOut = p => SOLD_OUT.has(p.sku) || (p.items || []).some(it => SOLD_OUT.has(it.sku));
 
 // ---------- POR ENCARGO ----------
-// Todo lo de Bienestar Íntimo se pide al distribuidor cuando alguien lo compra.
-const isOnOrder = p => p?.cat === "Bienestar Íntimo";
+// La línea UVA se pide al distribuidor cuando alguien la compra.
+const isOnOrder = p => p?.sku.startsWith("UV-");
 const ORDER_NOTE = "Producto por encargo: lo pedimos para ti y te confirmamos disponibilidad y tiempo de entrega por WhatsApp.";
 
 // Descuento: price es lo que se cobra y oldPrice el precio normal; el porcentaje sale solo en la tarjeta.
@@ -1102,16 +1103,16 @@ const products = [
     {sku:"CT-PAE-1163-BOUNDY", name:"Boundy Amarre para Muñecas y Tobillos Camtoyz", link:"https://distrisexcolombia.com/wp-content/uploads/2026/07/3-29-300x300.jpg"},
     {sku:"EX-CLV-6008-NAT-50ML", name:"Gel Lubricante Íntimo Natural Elixir – 50 ML", link:"https://distrisexcolombia.com/wp-content/uploads/2025/09/Caja-y-producto--768x768.jpg"}
   ]},
-  {cat:"Combos", name:"Escapada Exprés", sku:"COMBO-18", price:44900, oldPrice:49900, hook:"Todo en tamaño pequeño para una noche fuera de casa.", items:[
+  {cat:"Combos", name:"Escapada Exprés", sku:"COMBO-18", price:44900, oldPrice:47900, hook:"Todo en tamaño pequeño para una noche fuera de casa.", items:[
     {sku:"EX-CLV-003-FRIO-30ML", name:"Lubricante Íntimo Frío Cool Sensation Elixir – 30 ml", link:"https://distrisexcolombia.com/wp-content/uploads/2025/05/cool-sensation-nueva-imagen3-1-768x768.jpg"},
     {sku:"EX-CLV-001-NAT-5ML", name:"Gel Lubricante Íntimo Natural Elixir – Sachet", link:"https://distrisexcolombia.com/wp-content/uploads/2023/09/Gel-Lubricante-Intimo-Natural-Elixir-5ml-DistriSex.jpg"},
     {sku:"EX-CLV-009-BLOW-SUR-5GR", name:"Blow Pop Elixir", link:"https://distrisexcolombia.com/wp-content/uploads/2024/01/Elixir-nov-dic-2023-2x2-1-1200x1200.jpg"},
-    {name:"Preservativos +Sex", link:"https://media.falabella.com/falabellaCO/128657194_01/w=1004,h=1500,fit=pad"}
+    {sku:"COND-SEX-X3", name:"Condones +Sex – Caja x3", link:"https://http2.mlstatic.com/D_NQ_NP_2X_745448-MCO79624638213_092024-F.webp"}
   ]},
-  {cat:"Combos", name:"Kit Primerizos", sku:"COMBO-01", price:63900, oldPrice:71000, hook:"Todo lo que necesitas para tu primera vez con juguetes.", items:[
+  {cat:"Combos", name:"Kit Primerizos", sku:"COMBO-01", price:63900, oldPrice:69000, hook:"Todo lo que necesitas para tu primera vez con juguetes.", items:[
     {sku:"EX-CLV-6008-NAT-50ML", name:"Gel Lubricante Íntimo Natural Elixir – 50 ML", link:"https://distrisexcolombia.com/wp-content/uploads/2025/09/Caja-y-producto--768x768.jpg"},
     {sku:"CT-JVB-1153-O-BULLET", name:"O-Bullet Bala Vibradora Recargable Camtoyz", link:"https://distrisexcolombia.com/wp-content/uploads/2026/04/ChatGPT-Image-6-may-2026-17_25_29-300x300.png"},
-    {name:"Preservativos +Sex", link:"https://media.falabella.com/falabellaCO/128657194_01/w=1004,h=1500,fit=pad"}
+    {sku:"COND-SEX-X3", name:"Condones +Sex – Caja x3", link:"https://http2.mlstatic.com/D_NQ_NP_2X_745448-MCO79624638213_092024-F.webp"}
   ]},
   {cat:"Combos", name:"Trío de Sabores", sku:"COMBO-02", price:58700, oldPrice:69000, hook:"Fresa, sandía y chicle: tres sabores para jugar sin prisa (3 x 30 ml).", items:[
     {sku:"EX-CLV-004-FRE-30ML", name:"Lubricante Saborizado Fresa Bombón Elixir", link:"https://distrisexcolombia.com/wp-content/uploads/2024/02/EX-CLV-004-FRE-30ML_4-1200x1200.jpg"},
@@ -1157,16 +1158,21 @@ const products = [
     {sku:"EX-CLV-6011-VIB-15ML", name:"Frequency Vibrador Líquido – 15ML", link:"https://distrisexcolombia.com/wp-content/uploads/2025/01/Frequency-02-1200x1200.jpg"},
     {sku:"EX-CLV-6008-NAT-50ML", name:"Gel Lubricante Íntimo Natural Elixir – 50 ML", link:"https://distrisexcolombia.com/wp-content/uploads/2025/09/Caja-y-producto--768x768.jpg"}
   ]},
-  {cat:"Combos", name:"Doble Placer Parejas", sku:"COMBO-11", price:137300, oldPrice:156000, hook:"Doble motor, sabor a whisky y protección para compartir.", items:[
+  {cat:"Combos", name:"Doble Placer Parejas", sku:"COMBO-11", price:137300, oldPrice:154000, hook:"Doble motor, sabor a whisky y protección para compartir.", items:[
     {sku:"CT-JVB-1165-DOUBLEWAND", name:"Double Wand Vibrador Doble Camtoyz", link:"https://distrisexcolombia.com/wp-content/uploads/2026/07/6-13-300x300.jpg"},
     {sku:"EX-CLV-004-WHI-30ML", name:"Lubricante Saborizado Crema de Whisky Elixir", link:"https://distrisexcolombia.com/wp-content/uploads/2024/02/EX-CLV-004-WHI-30ML_4-1200x1200.jpg"},
-    {name:"Preservativos +Sex", link:"https://media.falabella.com/falabellaCO/128657194_01/w=1004,h=1500,fit=pad"}
+    {sku:"COND-SEX-X3", name:"Condones +Sex – Caja x3", link:"https://http2.mlstatic.com/D_NQ_NP_2X_745448-MCO79624638213_092024-F.webp"}
   ]},
   {cat:"Combos", name:"Regalo Sorpresa", sku:"COMBO-12", price:91800, oldPrice:102000, hook:"Listo para sorprender en un cumpleaños o aniversario.", items:[
     {sku:"LN-ST-DIVA-001", name:"Set Diva – Talla M", link:"https://i.ibb.co/Mkqw4StQ/Whats-App-Image-2026-08-17-at-11-36-29-PM-3.jpg"},
     {sku:"EX-CLV-004-FRE-30ML", name:"Lubricante Saborizado Fresa Bombón Elixir", link:"https://distrisexcolombia.com/wp-content/uploads/2024/02/EX-CLV-004-FRE-30ML_4-1200x1200.jpg"},
     {sku:"NS-CRT-004-SUR-DADOS", name:"Aceite Caliente para Masajes Delicius – Dados Sabores Surtidos", link:"https://distrisexcolombia.com/wp-content/uploads/2023/10/Lubricante-intimo-Caliente-Delicius-Con-Dados-frutos-rojo-Manzanas_balisexstore-2.jpg"}
   ]},
+
+  // Preservativos
+  {cat:"Preservativos", name:"Condones +Sex – Caja x3", sku:"COND-SEX-X3", size:"3 condones", price:8000, link:"https://http2.mlstatic.com/D_NQ_NP_2X_745448-MCO79624638213_092024-F.webp", images:["https://http2.mlstatic.com/D_NQ_NP_2X_864231-MCO79116571240_092024-F.webp"], description:"Cajita con 3 condones +Sex (Más Sex) de látex, lubricados. Viene en cinco aromas: cereza, chocolate y manzana verde son lisos; uva y frambuesa, texturizados. Dinos por WhatsApp cuál prefieres y te confirmamos si lo tenemos. Úsalos con lubricante a base de agua o silicona: los aceites pueden romper el látex."},
+  {cat:"Preservativos", name:"Condones +Sex – Caja x60", sku:"COND-SEX-X60", size:"60 condones", price:35000, link:"https://http2.mlstatic.com/D_NQ_NP_2X_625909-MLA99445079560_112025-F.webp", images:["https://http2.mlstatic.com/D_NQ_NP_2X_702635-MCO79598673965_092024-F.webp", "https://http2.mlstatic.com/D_NQ_NP_2X_893950-MCO79380228132_092024-F.webp"], description:"Caja con 20 cajitas de 3 condones +Sex (Más Sex) de látex, lubricados: 60 en total, en aromas surtidos: cereza, chocolate, manzana verde, uva y frambuesa. Úsalos con lubricante a base de agua o silicona: los aceites pueden romper el látex."},
+  {cat:"Preservativos", name:"Condones Today – Caja x36", sku:"COND-TODAY-X36", size:"36 condones", price:120000, link:"https://http2.mlstatic.com/D_NQ_NP_2X_677866-MCO116457270458_092026-F.webp", images:["https://http2.mlstatic.com/D_NQ_NP_2X_617216-MCO120270756984_112026-F.webp"], description:"Caja surtida con 36 condones lubricados: 9 Lubricado, 9 Hot Sensation, 9 Triple Pleasure y 9 Punto G, para probar distintas texturas y sensaciones. Úsalos con lubricante a base de agua o silicona, nunca con aceites."},
 
   // Lubricantes Íntimos
   {cat:"Lubricantes Íntimos", name:"Gel Lubricante Íntimo Natural Elixir – 50 ML", sku:"EX-CLV-6008-NAT-50ML", size:"50 ML", price:21000, link:"https://distrisexcolombia.com/wp-content/uploads/2025/09/Caja-y-producto--768x768.jpg", description:"Fórmula neutra a base de agua, sin fragancia ni colorantes, pensada para el cuidado íntimo diario. Compatible con preservativos de látex y juguetes íntimos, ofrece una lubricación suave y duradera.", images:["https://distrisexcolombia.com/wp-content/uploads/2023/09/Gel-Lubricante-Intimo-Natural-Elixir-500ml.jpg","https://distrisexcolombia.com/wp-content/uploads/2023/09/Gel-Lubricante-Intimo-Natural-Elixir-5ml-x50-unidades.jpg","https://distrisexcolombia.com/wp-content/uploads/2023/09/Gel-Lubricante-Intimo-Natural-Elixir-5ml-DistriSex.jpg","https://distrisexcolombia.com/wp-content/uploads/2025/03/natural.jpg"]},
@@ -1244,7 +1250,10 @@ const products = [
   {cat:"Juegos y Detalles", name:"Juego de Cartas Fondo Blanco", sku:"EG-JJM-007-FONDO", size:"58 cartas", price:40000, link:"https://distrisexcolombia.com/wp-content/uploads/2023/09/juego-cartas-fondo-blanco-erotic-games-1-600x600.png", description:"Cartas con pruebas y comodines para animar la noche con amigos o en pareja mientras toman algo. Para mayores de 18 años; si toman, háganlo con moderación.", images:["https://distrisexcolombia.com/wp-content/uploads/2023/09/juego-cartas-fondo-blanco-erotic-games-600x600.png","https://distrisexcolombia.com/wp-content/uploads/2023/09/juego-cartas-fondo-blanco-erotic-games-2-600x600.png"]},
   {cat:"Juegos y Detalles", name:"Elixir Magnet Lip Gloss", sku:"EX-CCM-6023-GLOSS", size:"5 ml", price:24900, link:"https://distrisexcolombia.com/wp-content/uploads/2025/11/lipgloss-y-caja.jpg-768x768.jpeg", description:"Brillo labial con sabor a frutos rojos y aceites de jojoba y coco, que hidrata los labios y deja un acabado perlado. Úsalo solo o sobre tu labial favorito.", images:["https://distrisexcolombia.com/wp-content/uploads/2025/11/DSC04573-600x600.png"]},
 
-  // Bienestar Íntimo (por encargo): "sub" es el grupo dentro de la sección
+  // Bienestar Íntimo: "sub" es el grupo dentro de la sección; la línea UVA va por encargo
+  {cat:"Bienestar Íntimo", sub:"Kits y combos", name:"Kit Cuidado Íntimo URO – Probióticos, Jabón y Gel", sku:"KIT-URO-X3", size:"3 productos", price:150000, link:"https://http2.mlstatic.com/D_NQ_NP_2X_601669-MCO93405850500_092025-F.webp", description:"Tres productos para tu rutina diaria: frasco de 100 gomas masticables Greensofg con prebióticos, probióticos y zinc, jabón íntimo neutro URO y gel hidratante íntimo URO. El jabón y el gel son solo de uso externo. Las gomas no son un medicamento ni reemplazan una consulta médica."},
+  {cat:"Bienestar Íntimo", sub:"Kits y combos", name:"Kit Truly Completo x4", sku:"KIT-TRULY-X4", size:"4 productos", price:120000, link:"https://http2.mlstatic.com/D_NQ_NP_2X_851943-MCO113490490345_062026-F.webp", description:"Cuatro productos con fresa y vainilla: jabón íntimo Fresa Cloud, crema Soft Serve para la depilación, aceite despigmentante Soft Serve y splash corporal con feromonas. Son de uso externo: prueba primero en una zona pequeña y no los apliques sobre piel irritada."},
+  {cat:"Bienestar Íntimo", sub:"Kits y combos", name:"Set O Positiv Cuidado Íntimo Completo", sku:"KIT-OPOSITIV-X4", size:"4 productos", price:168000, link:"https://http2.mlstatic.com/D_NQ_NP_2X_737173-MCO115814334442_092026-F.webp", images:["https://http2.mlstatic.com/D_NQ_NP_2X_906073-MCO117273517793_092026-F.webp"], description:"Rutina de cuatro productos URO de O Positiv: desodorante íntimo (85 g), jabón íntimo de pH balanceado (250 ml), probióticos en cápsulas (60) y probiótico líquido (100 ml). Las cápsulas son un suplemento dietario que se toma: no son un medicamento ni reemplazan una consulta médica."},
   {cat:"Bienestar Íntimo", sub:"Ciclo menstrual", name:"Copa Menstrual UVA 2 – Talla 0", sku:"UV-BCO-002-0-ROS", size:"Rosada", price:99900, link:"https://distrisexcolombia.com/wp-content/uploads/2023/09/copa-menstrual-uva-2-talla-0-rosado-1-768x768.jpg", description:"La más pequeña de la línea (3,5 cm de diámetro, 15 ml), pensada para tu primera copa. Silicona reutilizable con jalador en forma de aro, fácil de encontrar y retirar.", images:["https://distrisexcolombia.com/wp-content/uploads/2023/10/medidas-rosada-768x768.png","https://distrisexcolombia.com/wp-content/uploads/2023/10/esterilizador2r-768x768.jpg"]},
   {cat:"Bienestar Íntimo", sub:"Ciclo menstrual", name:"Copa Menstrual UVA 2 – Talla A", sku:"UV-BCO-002-A-SAL", size:"Salmón", price:99900, link:"https://distrisexcolombia.com/wp-content/uploads/2023/09/copa-menstrual-uva-2-talla-a-salmon-1-768x768.jpg", description:"Talla A: para flujo moderado, sin parto vaginal o antes de los 30 años. Silicona reutilizable con jalador en forma de aro, fácil de encontrar y retirar.", images:["https://distrisexcolombia.com/wp-content/uploads/2023/09/copa-menstrual-uva-2-talla-a-salmon-2-768x768.jpg","https://distrisexcolombia.com/wp-content/uploads/2023/09/copa-menstrual-uva-2-talla-a-salmon-4-768x768.jpg"]},
   {cat:"Bienestar Íntimo", sub:"Ciclo menstrual", name:"Copa Menstrual UVA 2 – Talla B", sku:"UV-BCO-002-B-MOR", size:"Morada", price:99900, link:"https://distrisexcolombia.com/wp-content/uploads/2023/09/copa-menstrual-uva-2-talla-b-morado-1-768x768.jpg", description:"Talla B: para flujo abundante, después de un parto vaginal o desde los 30 años. Silicona reutilizable con jalador en forma de aro, fácil de encontrar y retirar.", images:["https://distrisexcolombia.com/wp-content/uploads/2023/09/copa-menstrual-uva-2-talla-b-morado-2-768x768.jpg","https://distrisexcolombia.com/wp-content/uploads/2023/09/copa-menstrual-uva-2-talla-b-morado-4-768x768.jpg"]},
@@ -1524,7 +1533,7 @@ function thumbHTML(p) {
 // Lo que va entre el título de una categoría y sus productos.
 const CATEGORY_INTRO = {
   "Combos": `<a class="combo-sign" target="_blank" rel="noopener" href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent("Hola, quiero personalizar mi combo. Me gustaría que incluya: ")}">${waIcon} Personalizamos tu combo</a>`,
-  "Bienestar Íntimo": `<p class="category-note">Productos por encargo: los pedimos para ti y te confirmamos disponibilidad y tiempo de entrega por WhatsApp.</p>`
+  "Bienestar Íntimo": `<p class="category-note">Los productos marcados «Por encargo» los pedimos para ti y te confirmamos disponibilidad y tiempo de entrega por WhatsApp.</p>`
 };
 const subId = sub => plain(sub).replace(/ /g, "-");
 

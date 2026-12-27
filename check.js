@@ -22,10 +22,9 @@ const skus = products.map(p => p.sku);
 assert.strictEqual(new Set(skus).size, skus.length, "Hay SKU repetidos");
 for (const sku of SOLD_OUT) assert(findProduct(sku), `Agotado con SKU que no existe: ${sku}`);
 for (const p of products.filter(p => p.items)) {
-  // los preservativos no se venden sueltos en el catálogo: cuestan 10.000 dentro del combo
   const sum = p.items.reduce((t, it) => {
-    assert(it.sku ? findProduct(it.sku) : it.name.startsWith("Preservativos"), `${p.name}: componente sin SKU válido (${it.name})`);
-    return t + (it.sku ? findProduct(it.sku).price : 10000);
+    assert(findProduct(it.sku), `${p.name}: componente sin SKU válido (${it.name})`);
+    return t + findProduct(it.sku).price;
   }, 0);
   assert.strictEqual(p.oldPrice, sum, `${p.name}: el precio tachado no es la suma de sus productos`);
   assert(p.price < sum, `${p.name}: el combo no ahorra nada`);
@@ -50,7 +49,7 @@ for (const { title, points, go } of LEARN_ARTICLES) {
 
 // --- Buscador ---
 const search = q => products.filter(searchMatcher(q));
-for (const q of ["lenceria", "LENCERÍA", "vibradores", "lubricante anal", "preservativos", "aceite caliente", "copa menstrual", "lactancia", "suelo pelvico"]) assert(search(q).length, `Buscar "${q}" no encuentra nada`);
+for (const q of ["lenceria", "LENCERÍA", "vibradores", "lubricante anal", "preservativos", "condones", "kit cuidado intimo", "aceite caliente", "copa menstrual", "lactancia", "suelo pelvico"]) assert(search(q).length, `Buscar "${q}" no encuentra nada`);
 assert(search("talla s").every(p => p.cat !== "Lencería" || /\bS\b/.test(p.size)), "Buscar \"talla s\" trae lencería de otras tallas");
 assert.strictEqual(search("").length, products.length);
 
