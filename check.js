@@ -8,12 +8,13 @@ const part = (from, to) => {
   assert(a >= 0 && b > a, `No encuentro en index.html el bloque que empieza por: ${from}`);
   return js.slice(a, b);
 };
-const { products, SOLD_OUT, isSoldOut, findProduct, QUIZ_GOALS, QUIZ_BRANCHES, QUIZ_TEXT, ONLY_FOR, quizFlow, quizBranch, getQuizResults, answer, searchMatcher } = new Function(
+const { products, SOLD_OUT, isSoldOut, isOnOrder, LEARN_ARTICLES, findProduct, QUIZ_GOALS, QUIZ_BRANCHES, QUIZ_TEXT, ONLY_FOR, quizFlow, quizBranch, getQuizResults, answer, searchMatcher } = new Function(
   part("// ---------- AGOTADOS ----------", "// --- Integración de pagos") +
   part("function findProduct", "function cartTotal") +
   part("// Ignora tildes", "function waLink") +
   part("// ---------- TEST ----------", "const quizOverlay") +
-  "return { products, SOLD_OUT, isSoldOut, findProduct, QUIZ_GOALS, QUIZ_BRANCHES, QUIZ_TEXT, ONLY_FOR, quizFlow, quizBranch, getQuizResults, searchMatcher, answer: a => { quizAnswers = a; } };"
+  part("const LEARN_ARTICLES", "const learnOverlay") +
+  "return { products, SOLD_OUT, isSoldOut, isOnOrder, LEARN_ARTICLES, findProduct, QUIZ_GOALS, QUIZ_BRANCHES, QUIZ_TEXT, ONLY_FOR, quizFlow, quizBranch, getQuizResults, searchMatcher, answer: a => { quizAnswers = a; } };"
 )();
 
 // --- Catálogo ---
@@ -30,9 +31,22 @@ for (const p of products.filter(p => p.items)) {
   assert(p.price < sum, `${p.name}: el combo no ahorra nada`);
 }
 
+for (const p of products) assert(p.price > 0 && Number.isInteger(p.price), `${p.name}: precio inválido`);
+
+// --- Por encargo ---
+const onOrder = products.filter(isOnOrder);
+assert(onOrder.length, "No hay productos por encargo");
+for (const p of onOrder) assert(p.sub && p.description && p.link, `${p.name}: le falta grupo, descripción o foto`);
+
+// --- Guías de Aprende: el botón final lleva a algo que existe ---
+for (const { title, points, go } of LEARN_ARTICLES) {
+  assert(points.every(pt => pt.length === 2 && pt[0] && pt[1]), `Guía "${title}": punto incompleto`);
+  if (go && go.cat) assert(products.some(p => p.cat === go.cat && (!go.sub || p.sub === go.sub)), `Guía "${title}": no existe ${go.cat} / ${go.sub}`);
+}
+
 // --- Buscador ---
 const search = q => products.filter(searchMatcher(q));
-for (const q of ["lenceria", "LENCERÍA", "vibradores", "lubricante anal", "preservativos", "aceite caliente"]) assert(search(q).length, `Buscar "${q}" no encuentra nada`);
+for (const q of ["lenceria", "LENCERÍA", "vibradores", "lubricante anal", "preservativos", "aceite caliente", "copa menstrual", "lactancia", "suelo pelvico"]) assert(search(q).length, `Buscar "${q}" no encuentra nada`);
 assert(search("talla s").every(p => p.cat !== "Lencería" || /\bS\b/.test(p.size)), "Buscar \"talla s\" trae lencería de otras tallas");
 assert.strictEqual(search("").length, products.length);
 
@@ -72,4 +86,4 @@ let paths = 0;
 })({}, 0);
 
 const out = products.filter(isSoldOut).map(p => p.name);
-console.log(`Todo bien: ${products.length} productos, ${paths} rutas del test revisadas.\nAgotados (${out.length}): ${out.join(", ")}`);
+console.log(`Todo bien: ${products.length} productos (${onOrder.length} por encargo), ${LEARN_ARTICLES.length} guías, ${paths} rutas del test revisadas.\nAgotados (${out.length}): ${out.join(", ")}`);

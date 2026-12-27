@@ -51,6 +51,7 @@ body{
   overflow-x:hidden;
   cursor:var(--cursor-heart);
 }
+body,button,input,textarea{font-variant-numeric:lining-nums;} /* sin esto, el 0 de Raleway parece una "o" (Talla 0) */
 
 a,button,[role="button"],.card,.chip,.promo-card,.learn-article-header,.payment-option,.quiz-option,.quiz-result-card,.product-gallery-thumbs img,input[type="radio"],input[type="checkbox"],select{cursor:var(--cursor-heart-hover) !important;}
 input,textarea{cursor:text;}
@@ -243,6 +244,7 @@ a{-webkit-tap-highlight-color:transparent;}
 .menu.is-open .menu__link:nth-child(4){transition-delay:.33s;}
 .menu.is-open .menu__link:nth-child(5){transition-delay:.39s;}
 .menu.is-open .menu__link:nth-child(6){transition-delay:.45s;}
+.menu.is-open .menu__link:nth-child(7){transition-delay:.51s;}
 .menu__foot{margin-top:auto;padding:1.5rem 0 .5rem;border-top:1px solid var(--borde);opacity:0;transform:translateY(20px);transition:opacity .5s ease, transform .5s ease;}
 .menu.is-open .menu__foot{opacity:1;transform:translateY(0);transition-delay:.55s;}
 .menu__footLabel{display:block;margin-bottom:.6rem;font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--malva);}
@@ -250,7 +252,7 @@ a{-webkit-tap-highlight-color:transparent;}
 .menu__mail:hover{color:var(--morado-vivo);}
 
 /* ---------- PROMO BANNERS ---------- */
-.promo-banners{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:1240px;margin:0 auto;padding:44px 20px 0;}
+.promo-banners{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:1240px;margin:0 auto;padding:44px 20px 0;}
 .promo-card{
   display:flex;align-items:center;gap:18px;padding:26px;border-radius:10px;position:relative;overflow:hidden;
   cursor:pointer;transition:transform .25s ease, box-shadow .25s ease;
@@ -259,6 +261,9 @@ a{-webkit-tap-highlight-color:transparent;}
 }
 .promo-card:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(94,53,104,.32);}
 .promo-card.promo-learn{background:linear-gradient(135deg, var(--negro) 0%, var(--negro-2) 100%);}
+.promo-card.promo-care{background:linear-gradient(135deg, var(--crema) 0%, var(--dorado) 100%);}
+.promo-card.promo-care h3,.promo-card.promo-care p{color:var(--negro);}
+.promo-card.promo-care .promo-btn{background:var(--morado-vivo-deep);color:#fff;}
 .promo-mascot{width:74px;height:74px;flex-shrink:0;filter:drop-shadow(0 6px 12px rgba(0,0,0,.3));}
 .promo-mascot svg{width:100%;height:100%;display:block;animation:mascotBob 3.2s ease-in-out infinite;}
 .promo-text{flex:1;min-width:0;}
@@ -268,11 +273,14 @@ a{-webkit-tap-highlight-color:transparent;}
 .promo-btn{background:#fff;color:var(--morado-vivo-deep);padding:10px 22px;font-size:.72rem;border:0;}
 .promo-btn:hover{background:var(--dorado);color:var(--negro);transform:none;box-shadow:none;}
 
-@media (max-width:760px){
+@media (max-width:1000px){
   .promo-banners{grid-template-columns:1fr;}
 }
 @media (max-width:420px){
-  .promo-card{flex-direction:column;text-align:center;}
+  .promo-banners{gap:12px;padding-top:28px;}
+  .promo-card{gap:14px;padding:18px;}
+  .promo-mascot{width:58px;height:58px;}
+  .promo-text h3{font-size:1.08rem;}
 }
 
 /* ---------- FILTER / SEARCH ---------- */
@@ -315,7 +323,6 @@ a{-webkit-tap-highlight-color:transparent;}
 @media (min-width:900px){
   .filter-wrap{padding:12px 20px;gap:10px;}
   .filter-bar{flex-wrap:wrap;justify-content:center;gap:8px;}
-  .learn-filters{flex-wrap:wrap;}
   .chip{padding:6px 14px;}
 }
 
@@ -335,6 +342,22 @@ a{-webkit-tap-highlight-color:transparent;}
   text-align:center;
   margin-bottom:26px;
 }
+
+/* letrero colgado de la franja de Combos */
+.combo-sign{position:relative;display:flex;align-items:center;gap:10px;width:fit-content;margin:-8px auto 30px;padding:12px 24px;background:#fff;border:2px solid var(--dorado);border-radius:8px;box-shadow:0 8px 20px rgba(30,16,48,.14);color:var(--morado-vivo-deep);font-size:1rem;font-weight:900;text-decoration:none;transform-origin:50% -18px;transition:transform .3s ease, background .3s ease;}
+.combo-sign::before,.combo-sign::after{content:"";position:absolute;bottom:100%;width:2px;height:20px;background:var(--dorado);}
+.combo-sign::before{left:26px;}
+.combo-sign::after{right:26px;}
+.combo-sign:hover{transform:rotate(-2deg);background:var(--morado-light);}
+.combo-sign svg{width:20px;height:20px;flex-shrink:0;color:var(--morado-vivo);}
+
+/* productos por encargo (Bienestar Íntimo) */
+.category-note{max-width:560px;margin:-6px auto 16px;text-align:center;font-size:.92rem;line-height:1.5;color:var(--morado-vivo-deep);}
+.sub-links{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:22px;}
+.sub-links .chip{text-decoration:none;}
+.grid-sub{grid-column:1/-1;display:flex;align-items:center;gap:14px;margin-top:10px;font-size:1.1rem;font-weight:900;color:var(--morado-vivo-deep);scroll-margin-top:210px;}
+.grid-sub::after{content:"";flex:1;height:1px;background:var(--borde);}
+@media (min-width:900px){ .grid-sub{scroll-margin-top:262px;} } /* la barra de categorías ocupa varias filas */
 
 .grid{display:grid;grid-template-columns:repeat(auto-fill, minmax(240px, 1fr));gap:22px;padding-top:4px;}
 
@@ -387,6 +410,7 @@ a{-webkit-tap-highlight-color:transparent;}
 
 /* agotados */
 .badge-soldout{background:var(--negro);color:#fff;animation:none;}
+.badge-order{background:var(--morado-vivo);color:#fff;animation:none;}
 .card.sold-out .thumb img{filter:grayscale(1);opacity:.5;}
 .card.sold-out .card-name,.card.sold-out .price{color:var(--malva);}
 .wa-notify{width:auto;border-radius:100px;padding:0 14px;gap:6px;font-size:.72rem;font-weight:800;}
@@ -461,6 +485,7 @@ a{-webkit-tap-highlight-color:transparent;}
 .checkout-summary{background:var(--morado-light);border:1px solid var(--borde);border-radius:8px;padding:14px 16px;font-size:.82rem;color:var(--negro);display:flex;flex-direction:column;gap:6px;}
 .summary-row{display:flex;justify-content:space-between;gap:10px;}
 .summary-total{display:flex;justify-content:space-between;font-family:'Raleway', sans-serif;font-weight:800;font-size:1.05rem;color:var(--morado-vivo-deep);padding-top:8px;border-top:1px solid var(--borde);margin-top:4px;}
+.summary-note{font-size:.78rem;line-height:1.5;color:var(--morado-vivo-deep);}
 .checkout-submit{width:100%;justify-content:center;}
 .checkout-hint{text-align:center;font-size:.72rem;color:var(--malva);}
 
@@ -480,6 +505,7 @@ a{-webkit-tap-highlight-color:transparent;}
 .product-info-tag{font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--malva);}
 .product-info-name{font-family:'Raleway', sans-serif;font-weight:900;font-size:1.5rem;color:var(--negro);line-height:1.2;}
 .product-info-hook{font-size:.8rem;font-style:italic;color:var(--morado-vivo);}
+.product-modal.on-order .product-info-hook{padding:10px 14px;border-radius:8px;background:var(--morado-light);font-style:normal;line-height:1.5;color:var(--morado-vivo-deep);}
 .product-info-desc{font-size:.86rem;color:var(--malva);line-height:1.65;}
 .product-info-price{margin-top:2px;}
 .product-info-price .price{font-size:1.4rem;}
@@ -557,27 +583,36 @@ a{-webkit-tap-highlight-color:transparent;}
 }
 
 /* ---------- LEARN MODAL ---------- */
-.learn-modal{position:fixed;top:50%;left:50%;transform:translate(-50%,-48%);width:min(94vw,600px);max-height:88vh;overflow-y:auto;background:#fff;border-radius:12px;z-index:81;opacity:0;pointer-events:none;transition:opacity .3s ease, transform .3s ease;box-shadow:0 30px 80px rgba(58,36,64,.4);}
+.learn-modal{position:fixed;top:50%;left:50%;transform:translate(-50%,-48%);width:min(94vw,680px);max-height:88vh;overflow-y:auto;background:#fff;border-radius:12px;z-index:81;opacity:0;pointer-events:none;transition:opacity .3s ease, transform .3s ease;box-shadow:0 30px 80px rgba(58,36,64,.4);}
 .learn-modal.open{opacity:1;pointer-events:auto;transform:translate(-50%,-50%);}
 .learn-modal .modal-header{background:linear-gradient(135deg, var(--negro), var(--negro-2));border-bottom-color:transparent;}
 .learn-modal .modal-header h3,.learn-modal .drawer-close{color:#fff;}
-.learn-body{padding:22px 26px 30px;}
-.learn-intro{display:flex;align-items:center;gap:14px;margin-bottom:18px;}
+.learn-body{padding:20px 22px 28px;}
+.learn-intro{display:flex;align-items:center;gap:14px;margin-bottom:16px;}
 .learn-intro .quiz-mascot{width:56px;height:56px;margin:0;flex-shrink:0;}
-.learn-intro p{font-size:.8rem;color:var(--malva);line-height:1.5;}
-.learn-filters{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:18px;scrollbar-width:none;}
-.learn-filters::-webkit-scrollbar{display:none;}
+.learn-intro p{font-size:.95rem;color:var(--morado-vivo-deep);line-height:1.5;}
+.learn-filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px;}
+.learn-filters .chip{padding:8px 14px;font-size:.7rem;}
 .learn-article{border:1px solid var(--borde);border-radius:10px;margin-bottom:10px;overflow:hidden;}
-.learn-article-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px;cursor:pointer;background:#fff;transition:background .2s;}
+.learn-article[open]{border-color:var(--morado-vivo);}
+.learn-article-header{display:flex;align-items:center;gap:14px;padding:14px 16px;cursor:pointer;background:#fff;transition:background .2s;}
 .learn-article-header:hover{background:var(--morado-light);}
-.learn-article-title{flex:1;min-width:0;}
-.learn-article-tag{display:block;font-size:.6rem;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:var(--morado-vivo);margin-bottom:4px;}
-.learn-article-header h4{font-family:'Raleway', sans-serif;font-weight:700;font-size:.98rem;color:var(--negro);line-height:1.3;}
-.learn-article-chevron{flex-shrink:0;transition:transform .3s ease;color:var(--morado-vivo);}
-.learn-article-chevron svg{width:16px;height:16px;display:block;}
-.learn-article[open] .learn-article-chevron{transform:rotate(180deg);}
 .learn-article-header::-webkit-details-marker{display:none;}
-.learn-article-body{font-size:.83rem;color:var(--malva);line-height:1.65;padding:0 18px 16px;}
+.learn-article-icon{flex-shrink:0;display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:var(--morado-light);font-size:1.3rem;}
+.learn-article-title{flex:1;min-width:0;}
+.learn-article-tag{display:block;font-size:.66rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--morado-vivo);margin-bottom:3px;}
+.learn-article-header h4{font-weight:800;font-size:1.02rem;color:var(--negro);line-height:1.3;}
+.learn-article-chevron{flex-shrink:0;transition:transform .3s ease;color:var(--morado-vivo);}
+.learn-article-chevron svg{width:18px;height:18px;display:block;}
+.learn-article[open] .learn-article-chevron{transform:rotate(180deg);}
+.learn-article-body{padding:4px 18px 20px;font-size:.96rem;font-weight:500;color:var(--negro);line-height:1.6;}
+.learn-article-body ul{list-style:none;display:grid;gap:12px;margin-top:14px;}
+.learn-article-body li{position:relative;padding-left:18px;}
+.learn-article-body li::before{content:"";position:absolute;left:0;top:.6em;width:7px;height:7px;border-radius:50%;background:var(--dorado);}
+.learn-article-body strong{display:block;font-weight:800;color:var(--morado-vivo-deep);}
+.learn-note{margin-top:16px;padding:12px 16px;border-radius:8px;background:var(--morado-light);font-size:.9rem;}
+.learn-article-body .btn{margin-top:18px;padding:13px 24px;}
+.learn-foot{margin-top:18px;text-align:center;font-size:.8rem;color:var(--malva);line-height:1.5;}
 
 /* ---------- PANELES (carrito y ventanas) ---------- */
 /* cerrados quedan ocultos de verdad: fuera del tabulador y de los lectores de pantalla */
@@ -779,6 +814,27 @@ a{-webkit-tap-highlight-color:transparent;}
       <button class="btn promo-btn" type="button">Hacer el test</button>
     </div>
   </div>
+  <div class="promo-card promo-care" id="openCareBtn">
+    <div class="promo-mascot">
+      <svg viewBox="0 0 200 220" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="72" cy="200" rx="20" ry="13" fill="#5E3568"/>
+        <ellipse cx="128" cy="200" rx="20" ry="13" fill="#5E3568"/>
+        <path d="M100 8C55 8 32 55 32 98c0 55 15 100 68 104 53-4 68-49 68-104C168 55 145 8 100 8Z" fill="#A77FAE"/>
+        <path d="M100 14C92 -4 74 -4 64 4c8 14 22 18 36 10ZM100 14C108 -4 126 -4 136 4c-8 14-22 18-36 10Z" fill="#5E8B6A"/>
+        <circle cx="76" cy="92" r="6" fill="#241626"/>
+        <circle cx="124" cy="92" r="6" fill="#241626"/>
+        <ellipse cx="58" cy="108" rx="9" ry="5.5" fill="#F3C3CE" opacity=".7"/>
+        <ellipse cx="142" cy="108" rx="9" ry="5.5" fill="#F3C3CE" opacity=".7"/>
+        <path d="M88 106q12 10 24 0" stroke="#241626" stroke-width="3" stroke-linecap="round" fill="none"/>
+      </svg>
+    </div>
+    <div class="promo-text">
+      <span class="promo-tag">Por encargo</span>
+      <h3>Bienestar íntimo</h3>
+      <p>Copas menstruales, jabones, suelo pélvico y lactancia: lo pedimos para ti.</p>
+      <button class="btn promo-btn" type="button">Ver productos</button>
+    </div>
+  </div>
   <div class="promo-card promo-learn" id="openLearnBtn">
     <div class="promo-mascot">
       <svg viewBox="0 0 200 220" xmlns="http://www.w3.org/2000/svg">
@@ -967,6 +1023,10 @@ a{-webkit-tap-highlight-color:transparent;}
         <span class="menu__linkText">Combos</span>
         <svg class="menu__arrow icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
       </button>
+      <button type="button" class="menu__link" id="menuCareBtn">
+        <span class="menu__linkText">Bienestar íntimo</span>
+        <svg class="menu__arrow icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </button>
       <button type="button" class="menu__link" id="menuQuizBtn">
         <span class="menu__linkText">Test de juguetes</span>
         <svg class="menu__arrow icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
@@ -1006,6 +1066,11 @@ const SOLD_OUT = new Set([
   "CT-PKB-010-CAPRI-NEG"  // Kit Bondage Capri
 ]);
 const isSoldOut = p => SOLD_OUT.has(p.sku) || (p.items || []).some(it => SOLD_OUT.has(it.sku));
+
+// ---------- POR ENCARGO ----------
+// Todo lo de Bienestar Íntimo se pide al distribuidor cuando alguien lo compra.
+const isOnOrder = p => p?.cat === "Bienestar Íntimo";
+const ORDER_NOTE = "Producto por encargo: lo pedimos para ti y te confirmamos disponibilidad y tiempo de entrega por WhatsApp.";
 
 const products = [
   // Combos
@@ -1076,7 +1141,7 @@ const products = [
   {cat:"Lubricantes Íntimos", name:"Lubricante Blanco Cremoso Eyaculación Masculina – 250 ml", sku:"EX-CLV-6004-CREMOSO-250ML", size:"250 ml", price:46000, link:"https://distrisexcolombia.com/wp-content/uploads/2025/01/Cum-1-1.jpg", description:"Lubricante a base de agua con textura blanca y cremosa que imita visualmente la eyaculación masculina. Ideal para juegos en pareja, en solitario o con juguetes íntimos.", images:["https://distrisexcolombia.com/wp-content/uploads/2025/02/cum-blanco-mockup.jpg.jpeg","https://distrisexcolombia.com/wp-content/uploads/2025/02/cum-blanco-mockup-back.jpg"]},
   {cat:"Lubricantes Íntimos", name:"Lubricante Íntimo Caliente Erotika", sku:"EK-CLV-002-CALIENTE-CAR-30ML", size:"30 ml", price:25500, link:"https://distrisexcolombia.com/wp-content/uploads/2023/10/lubricante-intimo-caliente-erotika-bali-sex-store-bali-sex-store.jpg", description:"Lubricante a base de agua con efecto calor y sabor a caramelo, apto también para sexo oral. El calor se activa con masajes circulares o soplando sobre la piel."},
   {cat:"Lubricantes Íntimos", name:"Elixir Anesty Lubricante Íntimo Anal Desensibilizante – 30ML", sku:"EX-CLA-6028-ANESTY-30ML", size:"30 ml", price:36500, link:"https://distrisexcolombia.com/wp-content/uploads/2026/01/Mockups-anesty-30ml-2.jpeg", description:"Gel lubricante anal con efecto desensibilizante suave que ayuda a relajar la zona para una penetración más cómoda sin perder sensibilidad. Compatible con preservativos y juguetes.", images:["https://distrisexcolombia.com/wp-content/uploads/2026/05/Mockups-anesty-30ml.jpeg","https://distrisexcolombia.com/wp-content/uploads/2026/01/ANESTY-2.jpg","https://distrisexcolombia.com/wp-content/uploads/2026/05/Mockups-anesty-30-back.jpg.jpeg","https://distrisexcolombia.com/wp-content/uploads/2026/05/Mockups-anesty-30-caja.jpg.jpeg"]},
-  {cat:"Lubricantes Íntimos", name:"Gel Lubricante Íntimo Natural Elixir – Sachet Caja x50", sku:"EX-CLV-001-NAT-5ML-CAJA", size:"", price:5000, link:"https://distrisexcolombia.com/wp-content/uploads/2023/09/Gel-Lubricante-Intimo-Natural-Elixir-5ml-DistriSex.jpg", description:"Sachet individual de 5 ml con la misma fórmula neutra a base de agua del Gel Natural Elixir. Ideal para vender por unidad, regalar o llevar de viaje.", images:["https://distrisexcolombia.com/wp-content/uploads/2023/09/Gel-Lubricante-Intimo-Natural-Elixir-5ml-x50-unidades.jpg","https://distrisexcolombia.com/wp-content/uploads/2025/09/Caja-y-producto-.jpg","https://distrisexcolombia.com/wp-content/uploads/2025/03/natural.jpg"]},
+  {cat:"Lubricantes Íntimos", name:"Gel Lubricante Íntimo Natural Elixir – Sachet", sku:"EX-CLV-001-NAT-5ML", size:"5 ml", price:6000, link:"https://distrisexcolombia.com/wp-content/uploads/2023/09/Gel-Lubricante-Intimo-Natural-Elixir-5ml-DistriSex.jpg", description:"Sachet individual de 5 ml con la misma fórmula neutra a base de agua del Gel Natural Elixir. Práctico para llevar de viaje, probarlo o regalar."},
 
   // Saborizados y Placer Oral
   {cat:"Saborizados y Placer Oral", name:"Lubricante Saborizado Crema de Whisky Elixir", sku:"EX-CLV-004-WHI-30ML", size:"30 ml", price:23000, link:"https://distrisexcolombia.com/wp-content/uploads/2024/02/EX-CLV-004-WHI-30ML_4-1200x1200.jpg", description:"Lubricante saborizado con efecto frío-caliente y sabor a crema de whisky, formulado a base de agua para uso íntimo prolongado.", images:["https://distrisexcolombia.com/wp-content/uploads/2024/02/EX-CLV-004-WHI-30ML_1.jpg"]},
@@ -1084,7 +1149,7 @@ const products = [
   {cat:"Saborizados y Placer Oral", name:"Lubricante Saborizado Sandía Elixir – 30ML", sku:"EX-CLV-005-SAN-30ML", size:"30 ml", price:23000, link:"https://distrisexcolombia.com/wp-content/uploads/2026/07/EX-CLV-005-SAN-30ML_4-1200x1200-1.jpg", description:"Lubricante saborizado a sandía con efecto frío-caliente, dermatológicamente probado, hipoalergénico y de pH balanceado, con lubricación de larga duración.", images:["https://distrisexcolombia.com/wp-content/uploads/2024/02/EX-CLV-005-SAN-30ML_5.jpg","https://distrisexcolombia.com/wp-content/uploads/2024/02/EX-CLV-005-SAN-30ML_3.jpg","https://distrisexcolombia.com/wp-content/uploads/2024/02/EX-CLV-005-SAN-30ML_1.jpg","https://distrisexcolombia.com/wp-content/uploads/2026/07/Sandia-15-1200.jpeg"]},
   {cat:"Saborizados y Placer Oral", name:"Lubricante Saborizado Chicle Elixir", sku:"EX-CLV-004-CHI-30ML", size:"30 ml", price:23000, link:"https://distrisexcolombia.com/wp-content/uploads/2024/02/4_43427032-7871-459c-9fee-ab97fdbee544-1200x1200.jpg", description:"Lubricante saborizado a chicle con efecto frío-caliente, a base de agua, ideal para complementar el sexo oral y otros juegos íntimos.", images:["https://distrisexcolombia.com/wp-content/uploads/2024/02/EX-CLV-004-CHI-30ML_1.jpg"]},
   {cat:"Saborizados y Placer Oral", name:"Gel Íntimo Saborizado Mora Azul Elixir – Caja x6", sku:"EX-CLV-6036-MORA-A-15ML-X6", size:"15 ml", price:15000, link:"https://distrisexcolombia.com/wp-content/uploads/2026/07/MORA-AZUL-15-1200.jpeg", description:"Gel íntimo saborizado a mora azul con efecto frío-caliente, hipoalergénico y de pH balanceado; presentación en caja de 6 unidades de 15 ml.", images:["https://distrisexcolombia.com/wp-content/uploads/2026/08/Exhibidor-mora-azul.jpeg","https://distrisexcolombia.com/wp-content/uploads/2026/08/Caja-x-24-Moraazul.jpeg","https://distrisexcolombia.com/wp-content/uploads/2026/08/sachet-moraazul.jpeg"]},
-  {cat:"Saborizados y Placer Oral", name:"Blow Pop Elixir – Caja x 24 Unidades", sku:"EX-CLV-009-BLOW-SUR-5GR-CJ24", size:"", price:8000, link:"https://distrisexcolombia.com/wp-content/uploads/2024/01/Elixir-nov-dic-2023-2x2-1-1200x1200.jpg", description:"Caramelos explosivos y efervescentes en sabores sandía y mora azul, pensados para intensificar el sexo oral sin alterar el pH íntimo. Caja con 24 sobres de 5 g.", images:["https://distrisexcolombia.com/wp-content/uploads/2023/12/Blowpop-2.jpg","https://distrisexcolombia.com/wp-content/uploads/2023/12/Blowpop-3.jpg","https://distrisexcolombia.com/wp-content/uploads/2023/12/Blowpop-1.png"]},
+  {cat:"Saborizados y Placer Oral", name:"Blow Pop Elixir", sku:"EX-CLV-009-BLOW-SUR-5GR", size:"5 g", price:8000, link:"https://distrisexcolombia.com/wp-content/uploads/2024/01/Elixir-nov-dic-2023-2x2-1-1200x1200.jpg", description:"Caramelos explosivos y efervescentes en sabores sandía y mora azul, pensados para intensificar el sexo oral sin alterar el pH íntimo. Sobre de 5 g.", images:["https://distrisexcolombia.com/wp-content/uploads/2023/12/Blowpop-1.png"]},
 
   // Masajes
   {cat:"Masajes", name:"Aceite Caliente para Masajes Delicius – Dados Sabores Surtidos", sku:"NS-CRT-004-SUR-DADOS", size:"15 ml", price:18500, link:"https://distrisexcolombia.com/wp-content/uploads/2023/10/Lubricante-intimo-Caliente-Delicius-Con-Dados-frutos-rojo-Manzanas_balisexstore-2.jpg", description:"Aceite tibio y comestible para masajes sensuales y sexo oral, textura sedosa, en dados individuales de sabores frutales surtidos como uva y frutos rojos.", images:["https://distrisexcolombia.com/wp-content/uploads/2023/10/ubricante-intimo-Caliente-Delicius-Con-Dados-Uva_balisexstore-3.jpg","https://distrisexcolombia.com/wp-content/uploads/2023/10/Lubricante-intimo-Caliente-Delicius-Con-Dados-frutos-rojos_balisexstore-1.jpg","https://distrisexcolombia.com/wp-content/uploads/2023/10/ubricante-intimo-Caliente-Delicius-Con-Dados_balisexstore-4.jpg"]},
@@ -1137,6 +1202,38 @@ const products = [
   {cat:"Lencería", name:"Set ALORUH", sku:"LN-ST-ALORUH-001", size:"Talla L", price:54500, link:"https://i.ibb.co/d0LJ89q5/Whats-App-Image-2026-08-17-at-11-36-33-PM-1.jpg", description:"Conjunto de lencería con diseño moderno, pensado para realzar tu silueta con comodidad."},
   {cat:"Lencería", name:"Set Charlotte Rosa", sku:"LN-ST-CHRT-002-RSD", size:"Talla L", price:88000, link:"https://i.ibb.co/jvjKXHqV/Whats-App-Image-2026-08-17-at-11-36-34-PM-1.jpg", description:"Versión rosa del set Charlotte, con encaje suave y un ajuste favorecedor."},
   {cat:"Lencería", name:"Set Bad Girl", sku:"LN-ST-BGRL-001", size:"Talla M, S", price:65000, link:"https://i.ibb.co/GfD1v0jy/Whats-App-Image-2026-08-17-at-11-36-34-PM-2.jpg", description:"Set atrevido de encaje con diseño llamativo, para quienes buscan un look más intenso."},
+
+  // Bienestar Íntimo (por encargo): "sub" es el grupo dentro de la sección
+  {cat:"Bienestar Íntimo", sub:"Ciclo menstrual", name:"Copa Menstrual UVA 2 – Talla 0", sku:"UV-BCO-002-0-ROS", size:"Rosada", price:99900, link:"https://distrisexcolombia.com/wp-content/uploads/2023/09/copa-menstrual-uva-2-talla-0-rosado-1-768x768.jpg", description:"La más pequeña de la línea (3,5 cm de diámetro, 15 ml), pensada para tu primera copa. Silicona reutilizable con jalador en forma de aro, fácil de encontrar y retirar.", images:["https://distrisexcolombia.com/wp-content/uploads/2023/10/medidas-rosada-768x768.png","https://distrisexcolombia.com/wp-content/uploads/2023/10/esterilizador2r-768x768.jpg"]},
+  {cat:"Bienestar Íntimo", sub:"Ciclo menstrual", name:"Copa Menstrual UVA 2 – Talla A", sku:"UV-BCO-002-A-SAL", size:"Salmón", price:99900, link:"https://distrisexcolombia.com/wp-content/uploads/2023/09/copa-menstrual-uva-2-talla-a-salmon-1-768x768.jpg", description:"Talla A: para flujo moderado, sin parto vaginal o antes de los 30 años. Silicona reutilizable con jalador en forma de aro, fácil de encontrar y retirar.", images:["https://distrisexcolombia.com/wp-content/uploads/2023/09/copa-menstrual-uva-2-talla-a-salmon-2-768x768.jpg","https://distrisexcolombia.com/wp-content/uploads/2023/09/copa-menstrual-uva-2-talla-a-salmon-4-768x768.jpg"]},
+  {cat:"Bienestar Íntimo", sub:"Ciclo menstrual", name:"Copa Menstrual UVA 2 – Talla B", sku:"UV-BCO-002-B-MOR", size:"Morada", price:99900, link:"https://distrisexcolombia.com/wp-content/uploads/2023/09/copa-menstrual-uva-2-talla-b-morado-1-768x768.jpg", description:"Talla B: para flujo abundante, después de un parto vaginal o desde los 30 años. Silicona reutilizable con jalador en forma de aro, fácil de encontrar y retirar.", images:["https://distrisexcolombia.com/wp-content/uploads/2023/09/copa-menstrual-uva-2-talla-b-morado-2-768x768.jpg","https://distrisexcolombia.com/wp-content/uploads/2023/09/copa-menstrual-uva-2-talla-b-morado-4-768x768.jpg"]},
+  {cat:"Bienestar Íntimo", sub:"Ciclo menstrual", name:"Copa Menstrual UVA Essential – Talla A", sku:"UV-BCO-7009-ESSEN-A-SAL", size:"Salmón", price:79900, link:"https://distrisexcolombia.com/wp-content/uploads/2026/02/COPAS-ESSENTIAL-768x768.jpg", description:"Talla A: para flujo moderado, sin parto vaginal o antes de los 30 años. Silicona reutilizable con jalador en forma de aro, fácil de encontrar y retirar.", images:["https://distrisexcolombia.com/wp-content/uploads/2023/09/copa-menstrual-uva-2-talla-a-salmon-2-768x768.jpg","https://distrisexcolombia.com/wp-content/uploads/2023/09/copa-menstrual-uva-2-total-bolsa_a1b93888-b4c8-4f3c-8b2e-ad4b57606f9d-768x768.jpg"]},
+  {cat:"Bienestar Íntimo", sub:"Ciclo menstrual", name:"Copa Menstrual UVA Essential – Talla B", sku:"UV-BCO-7009-ESSEN-B-MOR", size:"Morada", price:79900, link:"https://distrisexcolombia.com/wp-content/uploads/2026/02/COPAS-ESSENTIAL-2-768x768.jpg", description:"Talla B: para flujo abundante, después de un parto vaginal o desde los 30 años. Silicona reutilizable con jalador en forma de aro, fácil de encontrar y retirar.", images:["https://distrisexcolombia.com/wp-content/uploads/2023/09/copa-menstrual-uva-2-talla-b-morado-2-768x768.jpg","https://distrisexcolombia.com/wp-content/uploads/2023/09/copa-menstrual-uva-2-total-bolsa_a1b93888-b4c8-4f3c-8b2e-ad4b57606f9d-768x768.jpg"]},
+  {cat:"Bienestar Íntimo", sub:"Ciclo menstrual", name:"Copa Menstrual UVA Clásica – Talla A", sku:"UV-BCO-001-A", size:"4,3 cm de diámetro · 15 ml", price:74900, link:"https://distrisexcolombia.com/wp-content/uploads/2023/09/copa-menstrual-uva-talla-a_3-768x768.jpg", description:"Talla A: para flujo moderado, sin parto vaginal o antes de los 30 años. Silicona suave y reutilizable, con jalador de punta redonda.", images:["https://distrisexcolombia.com/wp-content/uploads/2023/09/copa-menstrual-uva-talla-a_2-768x768.jpg","https://distrisexcolombia.com/wp-content/uploads/2023/09/copa-menstrual-uva-talla-a_4-768x768.jpg"]},
+  {cat:"Bienestar Íntimo", sub:"Ciclo menstrual", name:"Disco Menstrual UVA", sku:"UV-BCO-003-DISCO", size:"Talla única · 35 ml", price:113900, link:"https://distrisexcolombia.com/wp-content/uploads/2023/09/Disco-menstrual12-768x768.jpg", description:"Se ubica más arriba que la copa y tiene jalador para retirarlo. Silicona reutilizable. Según el fabricante, puedes usarlo durante las relaciones; no es anticonceptivo ni protege de infecciones.", images:["https://distrisexcolombia.com/wp-content/uploads/2023/09/Disco-menstrual5-768x768.jpg","https://distrisexcolombia.com/wp-content/uploads/2023/09/Disco-menstrual10-768x768.jpg"]},
+  {cat:"Bienestar Íntimo", sub:"Ciclo menstrual", name:"Panties Menstruales UVA – Flujo Leve", sku:"UV-BPM-7006-LEV", size:"Tallas XS, S, M, L, XL", price:59900, link:"https://distrisexcolombia.com/wp-content/uploads/2025/11/7-768x768.jpg", description:"Absorben de 10 a 15 ml: para los últimos días o como respaldo de la copa. Interior de algodón, lavable y reutilizable. Escribe tu talla en la nota del pedido.", images:["https://distrisexcolombia.com/wp-content/uploads/2025/11/8-768x768.jpg","https://distrisexcolombia.com/wp-content/uploads/2025/11/3-768x768.jpg"]},
+  {cat:"Bienestar Íntimo", sub:"Ciclo menstrual", name:"Panties Menstruales UVA – Flujo Moderado", sku:"UV-BPM-7006-MOD", size:"Tallas XS, S, M, L, XL", price:64900, link:"https://distrisexcolombia.com/wp-content/uploads/2025/11/3-768x768.jpg", description:"Absorben de 20 a 25 ml: para el día a día del periodo. Interior de algodón, lavable y reutilizable. Escribe tu talla en la nota del pedido.", images:["https://distrisexcolombia.com/wp-content/uploads/2025/11/7-768x768.jpg","https://distrisexcolombia.com/wp-content/uploads/2025/11/8-768x768.jpg"]},
+  {cat:"Bienestar Íntimo", sub:"Ciclo menstrual", name:"Panties Menstruales UVA – Flujo Abundante", sku:"UV-BPM-7006-ABU", size:"Tallas XS, S, M, L, XL", price:69900, link:"https://distrisexcolombia.com/wp-content/uploads/2025/11/9-768x768.jpg", description:"Absorben de 30 a 35 ml: para la noche o los días de más flujo. Interior de algodón, lavable y reutilizable. Escribe tu talla en la nota del pedido.", images:["https://distrisexcolombia.com/wp-content/uploads/2025/11/7-768x768.jpg","https://distrisexcolombia.com/wp-content/uploads/2025/11/8-768x768.jpg"]},
+  {cat:"Bienestar Íntimo", sub:"Ciclo menstrual", name:"Limpiador de Copa Menstrual UVA", sku:"UV-CTC-001-UVA-58ML", size:"58 ml", price:14900, link:"https://distrisexcolombia.com/wp-content/uploads/2023/09/Limpiador-de-copa-menstrual-UVA-distrisexecuador-1-768x768.jpg", description:"Limpia tu copa o disco sin maltratar la silicona. Con aroma a uva y tamaño práctico para llevar.", images:["https://distrisexcolombia.com/wp-content/uploads/2023/09/Limpiador-de-copa-menstrual-UVA-distrisexecuador-2-768x768.jpg"]},
+  {cat:"Bienestar Íntimo", sub:"Ciclo menstrual", name:"Esterilizador de Copas UVA", sku:"UV-BCO-7000-EST", size:"Eléctrico", price:149900, link:"https://distrisexcolombia.com/wp-content/uploads/2024/01/Esterelizador-UVA6-768x768.jpg", description:"Esteriliza tu copa o disco menstrual con vapor o por ebullición y se apaga solo.", images:["https://distrisexcolombia.com/wp-content/uploads/2024/01/Esterelizador-UVA2-768x768.jpg"]},
+  {cat:"Bienestar Íntimo", sub:"Ciclo menstrual", name:"Almohadilla Térmica UVA", sku:"UV-BO-002-ALMOHADILLA", size:"Frío y calor", price:84900, link:"https://distrisexcolombia.com/wp-content/uploads/2023/09/Almohadilla-Termica-UVA-1-768x768.jpg", description:"Con semillas de manzanilla y arcilla, en tres secciones que se amoldan al cuerpo. Tibia para los días de cólicos (máximo 3 minutos en el microondas) o fría cuando la necesites.", images:["https://distrisexcolombia.com/wp-content/uploads/2023/09/Almohadilla-Termica-UVA-2-768x768.jpg"]},
+  {cat:"Bienestar Íntimo", sub:"Higiene y cuidado", name:"Jabón Íntimo Postbiotic Balance UVA – 200 ml", sku:"UV-BJI-7020-JAB-POSTB-200ML", size:"200 ml", price:22900, link:"https://distrisexcolombia.com/wp-content/uploads/2026/09/jabon_200ml_2-1-768x768.png", description:"Limpieza suave con postbióticos, ácido láctico, aloe vera y salvia. Sin colorantes ni parabenos y con dosificador para todos los días. Solo para uso externo.", images:["https://distrisexcolombia.com/wp-content/uploads/2026/08/jabon2-768x768.jpg","https://distrisexcolombia.com/wp-content/uploads/2026/08/jabon4-768x768.jpg"]},
+  {cat:"Bienestar Íntimo", sub:"Higiene y cuidado", name:"Jabón Íntimo Postbiotic Balance UVA – 50 ml", sku:"UV-BJI-7020-JAB-POSTB-50ML", size:"50 ml", price:7900, link:"https://distrisexcolombia.com/wp-content/uploads/2026/08/jabon-intimo1-768x768.jpg", description:"El mismo jabón suave con postbióticos y ácido láctico, en tamaño de viaje. Sin colorantes ni parabenos. Solo para uso externo.", images:["https://distrisexcolombia.com/wp-content/uploads/2026/08/jabon3-768x768.jpg"]},
+  {cat:"Bienestar Íntimo", sub:"Higiene y cuidado", name:"Jabón Íntimo UVA en Espuma", sku:"UV-BJI-7001-JABON", size:"150 ml", price:12900, link:"https://distrisexcolombia.com/wp-content/uploads/2024/04/jabon-espumoso2-2-768x768.jpg", description:"Espuma suave y humectante para la higiene íntima diaria. Solo para uso externo.", images:["https://distrisexcolombia.com/wp-content/uploads/2024/04/jabon-espumoso-03-768x768.jpg"]},
+  {cat:"Bienestar Íntimo", sub:"Higiene y cuidado", name:"Jabón Íntimo UVA Fresh en Espuma", sku:"UV-BJI-7002-UVA-FRESH", size:"150 ml", price:12900, link:"https://distrisexcolombia.com/wp-content/uploads/2024/10/DSC04764-768x768.jpg", description:"Espuma de aroma fresco con ácido láctico, aloe vera y salvia. Sin sal ni parabenos. Solo para uso externo.", images:["https://distrisexcolombia.com/wp-content/uploads/2024/10/DSC04772-768x768.jpg","https://distrisexcolombia.com/wp-content/uploads/2024/10/DSC04774-768x768.jpg"]},
+  {cat:"Bienestar Íntimo", sub:"Higiene y cuidado", name:"Hidratante Íntimo UVA – 60 ml", sku:"UV-BSC-7014-HID-60ML", size:"60 ml", price:29900, link:"https://distrisexcolombia.com/wp-content/uploads/2026/06/hidratante-intimo--768x768.jpg", description:"Crema ligera con ácido hialurónico, postbióticos, caléndula y manzanilla, para los días de resequedad o sensibilidad. Hipoalergénica.", images:["https://distrisexcolombia.com/wp-content/uploads/2026/06/hidratante-intimo-04-768x768.webp","https://distrisexcolombia.com/wp-content/uploads/2026/06/hidratante-intimo-05-768x768.webp"]},
+  {cat:"Bienestar Íntimo", sub:"Higiene y cuidado", name:"Hidratante Íntimo UVA – Caja x24 sachets", sku:"UV-CLV-6037-SAHC-CREMA-HID-X24", size:"24 sachets de 5 ml", price:60000, link:"https://distrisexcolombia.com/wp-content/uploads/2026/09/sachet1-768x768.jpg", description:"El mismo hidratante en 24 sachets individuales, prácticos para viajar o llevar en el bolso.", images:["https://distrisexcolombia.com/wp-content/uploads/2026/06/sachet2-768x768.jpg"]},
+  {cat:"Bienestar Íntimo", sub:"Suelo pélvico", name:"Bolas Kegel UVA", sku:"UV-BDG-7015-BOL-KEG", size:"3 pesos: 16, 36 y 72 g", price:99900, link:"https://distrisexcolombia.com/wp-content/uploads/2026/05/FOTO-18-1-768x768.jpg", description:"Kit para ejercitar el suelo pélvico a tu ritmo: 3 bolas y 2 bandas de silicona que se combinan hasta de 6 formas. Incluye bolsa para guardarlas.", images:["https://distrisexcolombia.com/wp-content/uploads/2026/05/6-3-768x768.jpg","https://distrisexcolombia.com/wp-content/uploads/2026/05/5-3-768x768.jpg"]},
+  {cat:"Bienestar Íntimo", sub:"Suelo pélvico", name:"Dilatadores Vaginales UVA", sku:"UV-BDG-7003-DIL-VAG", size:"5 tamaños · Morados", price:99900, link:"https://distrisexcolombia.com/wp-content/uploads/2026/11/DILATADORES-2_Mesa-de-trabajo-1-copia-768x768.jpg", description:"Cinco tamaños progresivos en silicona de grado médico para ganar comodidad sin afán. Úsalos con lubricante a base de agua y, de ser posible, con la guía de fisioterapia de suelo pélvico.", images:["https://distrisexcolombia.com/wp-content/uploads/2026/11/DILATADORES_Mesa-de-trabajo-1-copia-4-768x768.jpg","https://distrisexcolombia.com/wp-content/uploads/2026/11/DILATADORES-2_Mesa-de-trabajo-1-768x768.jpg"]},
+  {cat:"Bienestar Íntimo", sub:"Posparto y lactancia", name:"Extractor Manual de Leche Materna UVA", sku:"UV-BCS-7022-EXL-MAN", size:"110 ml", price:49900, link:"https://distrisexcolombia.com/wp-content/uploads/2026/12/extracotr-manual1-768x768.jpg", description:"Succión manual y silenciosa, sin pilas ni cables. Es de una sola pieza con escala de medición, base de ventosa y tapa. Libre de BPA.", images:["https://distrisexcolombia.com/wp-content/uploads/2026/12/extracotr-manual-4-768x768.jpg","https://distrisexcolombia.com/wp-content/uploads/2026/12/extracotr-manual-5-768x768.jpg"]},
+  {cat:"Bienestar Íntimo", sub:"Posparto y lactancia", name:"Protectores de Pezones UVA", sku:"UV-BCS-7031-PROTEC-LAC", size:"Talla M (16 mm) o L (20 mm)", price:29900, link:"https://distrisexcolombia.com/wp-content/uploads/2026/12/protector-pezon1-768x768.webp", description:"Suaves y flexibles, ayudan a reducir el roce mientras das pecho. Mide la base del pezón para elegir la talla y escríbela en la nota del pedido. Incluye estuche.", images:["https://distrisexcolombia.com/wp-content/uploads/2026/12/protector-pezon5-768x768.webp","https://distrisexcolombia.com/wp-content/uploads/2026/12/protector-pezon3-768x768.webp"]},
+  {cat:"Bienestar Íntimo", sub:"Posparto y lactancia", name:"Compresas para los Senos UVA", sku:"UV-BCS-7017-COM-SE", size:"Frío y calor", price:59900, link:"https://distrisexcolombia.com/wp-content/uploads/2026/07/COMPRESA-3-1-768x768.jpg", description:"Compresas suaves para usar frías o tibias durante la lactancia; sirven con cualquier extractor. Prueba la temperatura antes de ponértelas.", images:["https://distrisexcolombia.com/wp-content/uploads/2026/07/COMPRESA-4-1-768x768.jpg"]},
+  {cat:"Bienestar Íntimo", sub:"Posparto y lactancia", name:"Compresa Perineal UVA", sku:"UV-BAV-7018-COM-PER", size:"Frío y calor", price:39900, link:"https://distrisexcolombia.com/wp-content/uploads/2026/07/COMPRESA-PERINEAL-1.jpg-768x768.webp", description:"Reutilizable y con funda, fría o tibia, para descansar la zona después del parto. No la uses sobre heridas abiertas.", images:["https://distrisexcolombia.com/wp-content/uploads/2026/07/perineal1-768x768.webp","https://distrisexcolombia.com/wp-content/uploads/2026/07/5-768x768.webp"]},
+  {cat:"Bienestar Íntimo", sub:"Posparto y lactancia", name:"Botella de Lavado Perineal UVA", sku:"UV-BAV-7019-LAV-PER", size:"500 ml", price:39900, link:"https://distrisexcolombia.com/wp-content/uploads/2026/05/FOTO-17-768x768.jpg", description:"Para limpiar la zona íntima con agua, sin frotar, durante la recuperación del parto. Fácil de llevar.", images:["https://distrisexcolombia.com/wp-content/uploads/2026/05/FOTO-18-2-768x768.jpg"]},
+  {cat:"Bienestar Íntimo", sub:"Posparto y lactancia", name:"Bolsa Organizadora UVA Mom", sku:"UV-BCM-7049-BOL-MORADA", size:"Lila · 31 cm de ancho", price:20000, link:"https://distrisexcolombia.com/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-18-at-8.01.45-AM-768x768.jpeg", description:"Panel transparente, bolsillo con cremallera y dos asas: lista para la maleta del hospital o la pañalera. Se limpia con un paño húmedo.", images:["https://distrisexcolombia.com/wp-content/uploads/2026/12/bagmom3-768x768.jpg"]},
+  {cat:"Bienestar Íntimo", sub:"Cubrepezones", name:"Cubrepezones UVA Circulares", sku:"UV-BCS-7012-CP-CIR", size:"1 par · Nude, Cocoa o Caramel", price:24900, link:"https://distrisexcolombia.com/wp-content/uploads/2025/12/Cubre-pezonez-circular-768x768.jpg", description:"Silicona ultradelgada con adhesivo y acabado mate, para copas A a C. Reutilizables y lavables. Escribe el tono en la nota del pedido.", images:["https://distrisexcolombia.com/wp-content/uploads/2025/12/FOTO-13-1-768x768.jpg","https://distrisexcolombia.com/wp-content/uploads/2025/12/FOTO-8-1-768x768.jpg"]},
+  {cat:"Bienestar Íntimo", sub:"Cubrepezones", name:"Cubrepezones UVA Triangulares", sku:"UV-BCS-7012-CPT-TRI-CARAMEL", size:"1 par · Caramel", price:29900, link:"https://distrisexcolombia.com/wp-content/uploads/2025/12/Cubre-pezonez-triangular-768x768.jpg", description:"De forma triangular, en silicona ultradelgada con adhesivo y acabado mate, para copas A a C. Reutilizables y lavables."},
+  {cat:"Bienestar Íntimo", sub:"Cubrepezones", name:"Cubrepezones UVA sin Adhesivo", sku:"UV-BCS-7013-CP-CIR-SIN", size:"1 par · Nude, Cocoa o Caramel", price:29900, link:"https://distrisexcolombia.com/wp-content/uploads/2026/05/CUBRE-P-NUDE-768x768.jpg", description:"Se sostienen con ropa ajustada, sin pegamento. Silicona ultradelgada y mate, para copas A a C, reutilizables. Escribe el tono en la nota del pedido.", images:["https://distrisexcolombia.com/wp-content/uploads/2026/05/web-04-768x768.png"]},
 ];
 
 // --- Integración de pagos en línea (Wompi) ---
@@ -1200,12 +1297,7 @@ async function payWithWompi({ name, phone, address, city, neighborhood, note }) 
     if (note) lines.push(`*Nota:* ${note}`);
     lines.push("");
     lines.push("*Productos:*");
-    cart.forEach((i, idx) => {
-      const p = findProduct(i.sku);
-      if (!p) return;
-      lines.push(`${idx + 1}. ${p.name}${p.size ? " (" + p.size + ")" : ""} x${i.qty} — ${money(p.price * i.qty)}`);
-      if (p.items) lines.push(`   Incluye: ${p.items.map(it => it.name).join(", ")}`);
-    });
+    lines.push(...orderLines());
     lines.push("");
     lines.push(`*Total pagado: ${money(cartTotal())}*`);
 
@@ -1322,12 +1414,9 @@ menuOpenBtn.addEventListener("click", () => setMenu(true));
 menuCloseBtn.addEventListener("click", () => setMenu(false));
 menuBackdrop.addEventListener("click", () => setMenu(false));
 menu.querySelectorAll("[data-menu-link]").forEach(a => a.addEventListener("click", () => setMenu(false)));
-document.getElementById("menuCombosBtn").addEventListener("click", () => {
-  setMenu(false);
-  const combosChip = document.querySelector('.chip[data-filter="Combos"]');
-  if (combosChip) combosChip.click();
-  document.getElementById("catalogo").scrollIntoView({ behavior: "smooth" });
-});
+document.getElementById("menuCombosBtn").addEventListener("click", () => { setMenu(false); showCategory("Combos"); });
+document.getElementById("menuCareBtn").addEventListener("click", () => { setMenu(false); showCategory("Bienestar Íntimo"); });
+document.getElementById("openCareBtn").addEventListener("click", () => showCategory("Bienestar Íntimo"));
 document.getElementById("menuQuizBtn").addEventListener("click", () => { setMenu(false); openQuiz(); });
 document.getElementById("menuLearnBtn").addEventListener("click", () => { setMenu(false); openLearn(); });
 
@@ -1353,7 +1442,7 @@ let currentFilter = "all";
 // Ignora tildes y mayúsculas, y busca también en categoría, talla, descripción y contenido de combos.
 const plain = text => text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 products.forEach(p => {
-  p.search = plain([p.name, p.sku, p.cat, p.size, p.description, p.hook, ...(p.items || []).map(it => it.name)].filter(Boolean).join(" "));
+  p.search = plain([p.name, p.sku, p.cat, p.sub, p.size, p.description, p.hook, ...(p.items || []).map(it => it.name)].filter(Boolean).join(" "));
 });
 // Cada palabra buscada debe ser el comienzo de una palabra del producto, en singular o plural;
 // lo que va después de "talla", la palabra completa.
@@ -1370,14 +1459,14 @@ function waLink(p) {
   } else if (p.size) {
     detail += ` (${p.size})`;
   }
-  const intro = isSoldOut(p) ? "Hola, ¿me avisan cuando vuelva a estar disponible este producto?" : "Hola, me interesa este producto:";
+  const intro = isSoldOut(p) ? "Hola, ¿me avisan cuando vuelva a estar disponible este producto?" : isOnOrder(p) ? "Hola, quiero encargar este producto:" : "Hola, me interesa este producto:";
   const text = encodeURIComponent(`${intro}\n${detail}\nSKU: ${p.sku}`);
   return `https://wa.me/${WHATSAPP}?text=${text}`;
 }
 
 function priceBlock(p) {
   const old = p.oldPrice ? `<s class="old-price">${money(p.oldPrice)}</s>` : "";
-  return `<div class="price"><small>${isSoldOut(p) ? "Agotado" : "Precio"}</small>${old}${money(p.price)}</div>`;
+  return `<div class="price"><small>${isSoldOut(p) ? "Agotado" : isOnOrder(p) ? "Por encargo" : "Precio"}</small>${old}${money(p.price)}</div>`;
 }
 
 function collageTile(it) {
@@ -1391,6 +1480,13 @@ function thumbHTML(p) {
     : `<img src="${p.link}" alt="${p.name}" loading="lazy">`;
 }
 
+// Lo que va entre el título de una categoría y sus productos.
+const CATEGORY_INTRO = {
+  "Combos": `<a class="combo-sign" target="_blank" rel="noopener" href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent("Hola, quiero personalizar mi combo. Me gustaría que incluya: ")}">${waIcon} Personalizamos tu combo</a>`,
+  "Bienestar Íntimo": `<p class="category-note">Productos por encargo: los pedimos para ti y te confirmamos disponibilidad y tiempo de entrega por WhatsApp.</p>`
+};
+const subId = sub => plain(sub).replace(/ /g, "-");
+
 function render(filter) {
   currentFilter = filter;
   catalog.innerHTML = "";
@@ -1399,20 +1495,24 @@ function render(filter) {
   const matches = searchMatcher(query);
   let shown = 0;
   cats.forEach(cat => {
-    const items = products.filter(p => p.cat === cat && matches(p)).sort((a, b) => isSoldOut(a) - isSoldOut(b));
+    const items = products.filter(p => p.cat === cat && matches(p));
     if (!items.length) return;
+    const subs = [...new Set(items.map(p => p.sub))];
+    items.sort((a, b) => subs.indexOf(a.sub) - subs.indexOf(b.sub) || isSoldOut(a) - isSoldOut(b));
     shown += items.length;
     const block = document.createElement("section");
     block.className = "category-block";
-    block.innerHTML = `<h2 class="category-title">${cat}</h2><div class="grid"></div>`;
+    const subLinks = subs.length > 1 ? `<nav class="sub-links" aria-label="Grupos de ${cat}">${subs.map(sub => `<a class="chip" href="#${subId(sub)}">${sub}</a>`).join("")}</nav>` : "";
+    block.innerHTML = `<h2 class="category-title">${cat}</h2>${CATEGORY_INTRO[cat] || ""}${subLinks}<div class="grid"></div>`;
     const grid = block.querySelector(".grid");
-    items.forEach(p => {
+    items.forEach((p, i) => {
+      if (p.sub && p.sub !== items[i - 1]?.sub) grid.insertAdjacentHTML("beforeend", `<h3 class="grid-sub" id="${subId(p.sub)}">${p.sub}</h3>`);
       const soldOut = isSoldOut(p);
       const card = document.createElement("article");
       card.className = soldOut ? "card sold-out" : "card";
       card.dataset.sku = p.sku;
       const pct = p.oldPrice ? Math.round((1 - p.price / p.oldPrice) * 100) : 0;
-      const badge = soldOut ? `<span class="badge-sale badge-soldout">Agotado</span>` : pct ? `<span class="badge-sale">-${pct}%</span>` : "";
+      const badge = soldOut ? `<span class="badge-sale badge-soldout">Agotado</span>` : isOnOrder(p) ? `<span class="badge-sale badge-order">Por encargo</span>` : pct ? `<span class="badge-sale">-${pct}%</span>` : "";
       const bodyMeta = p.items
         ? `<p class="combo-hook">${p.hook}</p><ul class="combo-includes">${p.items.map(it => `<li>${it.name}</li>`).join("")}</ul>`
         : `<div class="card-sku">SKU ${p.sku}</div>${p.size ? `<div class="card-meta">${p.size}</div>` : ""}`;
@@ -1467,11 +1567,19 @@ filterBar.addEventListener("click", e => {
   if (!btn) return;
   filterBar.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
   btn.classList.add("active");
+  filterBar.scrollLeft = btn.offsetLeft - filterBar.offsetLeft - 20; // en celular, deja a la vista la elegida
   render(btn.dataset.filter);
   // si venía de más abajo, vuelve al inicio de la lista en vez de quedar mirando el pie de página
   const top = document.getElementById("catalogo");
   if (top.getBoundingClientRect().top < 0) top.scrollIntoView({ behavior: "instant" });
 });
+
+// Lleva a una categoría y, si se indica, a uno de sus grupos.
+function showCategory(cat, sub) {
+  searchInput.value = "";
+  filterBar.querySelector(`[data-filter="${cat}"]`).click();
+  document.getElementById(sub ? subId(sub) : "catalogo").scrollIntoView({ behavior: "smooth" });
+}
 
 // Buscar siempre recorre todo el catálogo, aunque haya una categoría elegida.
 searchInput.addEventListener("input", () => countAll.click());
@@ -1523,8 +1631,9 @@ function openProductModal(sku) {
   document.getElementById("productTag").textContent = [p.cat, p.size].filter(Boolean).join(" · ");
   document.getElementById("productName").textContent = p.name;
   const hookEl = document.getElementById("productHook");
-  hookEl.textContent = p.hook || "";
-  hookEl.style.display = p.hook ? "block" : "none";
+  hookEl.textContent = p.hook || (isOnOrder(p) ? ORDER_NOTE : "");
+  hookEl.style.display = hookEl.textContent ? "block" : "none";
+  productModal.classList.toggle("on-order", isOnOrder(p));
   document.getElementById("productDesc").textContent = p.description || "";
   document.getElementById("productIncludes").innerHTML = p.items ? p.items.map(it => `<li>${it.name}</li>`).join("") : "";
   document.getElementById("productPrice").innerHTML = priceBlock(p);
@@ -1580,6 +1689,16 @@ function findProduct(sku) { return products.find(p => p.sku === sku); }
 function cartTotal() { return cart.reduce((sum, i) => { const p = findProduct(i.sku); return sum + (p ? p.price * i.qty : 0); }, 0); }
 function cartCount() { return cart.reduce((sum, i) => sum + i.qty, 0); }
 
+// Productos del pedido para el mensaje de WhatsApp, sea cual sea el método de pago.
+function orderLines() {
+  return cart.flatMap((i, idx) => {
+    const p = findProduct(i.sku);
+    if (!p) return [];
+    const line = `${idx + 1}. ${p.name}${p.size ? " (" + p.size + ")" : ""} x${i.qty} — ${money(p.price * i.qty)}${isOnOrder(p) ? " _(por encargo)_" : ""}`;
+    return p.items ? [line, `   Incluye: ${p.items.map(it => it.name).join(", ")}`] : [line];
+  });
+}
+
 // Si el navegador bloquea la ventana nueva (pasa en el de Instagram), abre WhatsApp en la misma:
 // antes el pedido se perdía porque el carrito ya se había vaciado.
 function openWhatsApp(text) {
@@ -1614,7 +1733,8 @@ function renderCheckoutSummary() {
     if (!p) return "";
     return `<div class="summary-row"><span>${p.name}${i.qty > 1 ? " x" + i.qty : ""}</span><span>${money(p.price * i.qty)}</span></div>`;
   }).join("");
-  checkoutSummaryEl.innerHTML = rows + `<div class="summary-total"><span>Total</span><span>${money(cartTotal())}</span></div>`;
+  const orderNote = cart.some(i => isOnOrder(findProduct(i.sku))) ? `<p class="summary-note">Tu pedido incluye productos por encargo: te confirmamos disponibilidad y tiempo de entrega por WhatsApp.</p>` : "";
+  checkoutSummaryEl.innerHTML = rows + `<div class="summary-total"><span>Total</span><span>${money(cartTotal())}</span></div>` + orderNote;
 }
 
 function renderCartUI() {
@@ -1629,7 +1749,7 @@ function renderCartUI() {
       const p = findProduct(i.sku);
       if (!p) return "";
       const thumbSrc = p.link || (p.items && p.items.find(it => it.link) || {}).link || "";
-      const metaText = p.items ? `${p.items.length} productos` : (p.size || p.sku);
+      const metaText = p.items ? `${p.items.length} productos` : (p.size || p.sku) + (isOnOrder(p) ? " · Por encargo" : "");
       return `
         <div class="cart-item" data-sku="${p.sku}">
           <img src="${thumbSrc}" alt="${p.name}">
@@ -1787,7 +1907,7 @@ const QUIZ_GOALS = {
   },
   temperatura: {
     label: "Subir la temperatura", hint: "Masajes, aceites y sabores", icon: "🔥",
-    picks: ["NS-CRT-004-SUR-DADOS", "EX-CLV-004-FRE-30ML", "EK-CLV-002-CALIENTE-CAR-30ML", "EX-CLV-009-BLOW-SUR-5GR-CJ24", "EX-CLV-005-SAN-30ML"],
+    picks: ["NS-CRT-004-SUR-DADOS", "EX-CLV-004-FRE-30ML", "EK-CLV-002-CALIENTE-CAR-30ML", "EX-CLV-009-BLOW-SUR-5GR", "EX-CLV-005-SAN-30ML"],
     combos: ["COMBO-06", "COMBO-02"],
     tip: "Prueba primero una gota en la muñeca para conocer el efecto de calor."
   },
@@ -1805,7 +1925,7 @@ const QUIZ_GOALS = {
   },
   cuidado: {
     label: "Cuidado íntimo", hint: "Lubricantes suaves", icon: "🧴",
-    picks: ["EX-CLV-6008-NAT-50ML", "EX-CLV-6021-PIEL-SEN-100ML", "EX-CLV-002-HIB-30ML", "EX-CLV-001-NAT-5ML-CAJA"],
+    picks: ["EX-CLV-6008-NAT-50ML", "EX-CLV-6021-PIEL-SEN-100ML", "EX-CLV-002-HIB-30ML", "EX-CLV-001-NAT-5ML"],
     tip: "Si tienes la piel sensible, elige uno sin fragancia ni colorantes."
   },
   kits: {
@@ -2050,54 +2170,148 @@ document.getElementById("heroKitBtn").addEventListener("click", () => openProduc
 quizClose.addEventListener("click", closeQuiz);
 quizOverlay.addEventListener("click", closeQuiz);
 
+// Guías de "Aprende". "go" es el botón final: lleva a una categoría (y grupo) o, sin categoría, al test.
 const LEARN_ARTICLES = [
-  { cat: "Primeros pasos", title: "Cómo elegir tu primer juguete", body: "No existe una única forma correcta de empezar. Si es tu primera vez, elige algo simple: un vibrador pequeño de estimulación externa suele ser el punto de partida más cómodo porque no requiere penetración y es fácil de controlar. Pregúntate qué te da curiosidad —vibración, presión, textura— y parte de ahí. Prioriza siempre materiales body-safe como silicona médica, y recuerda que ir despacio y explorar sin presión también es parte de la experiencia." },
-  { cat: "Cuidado íntimo", title: "Lubricante: la guía rápida que te ahorra errores", body: "El lubricante a base de agua es el más seguro y versátil: es compatible con preservativos de látex y con casi todos los juguetes, incluidos los de silicona. El de silicona dura más y es ideal para el agua, pero no debe usarse con juguetes de silicona porque puede dañar el material con el tiempo. Evita los lubricantes a base de aceite si vas a usar condones de látex, ya que pueden romperlos. Si tienes piel sensible, prueba una pequeña cantidad antes de usarlo por completo." },
-  { cat: "Cuidado íntimo", title: "Cómo cuidar e higienizar tus juguetes", body: "Limpia tus juguetes antes y después de cada uso con agua tibia y jabón neutro, o con un limpiador especializado. Revisa el material: la silicona pura resiste bien el agua y limpiadores suaves, mientras que los materiales tipo ABS o TPE solo deben limpiarse por fuera, sin sumergirlos. Guárdalos secos y por separado, idealmente en una bolsa individual, para evitar que distintos materiales se degraden entre sí. Si vas a compartir un juguete, usa un preservativo como barrera." },
-  { cat: "Pareja", title: "Cómo hablar con tu pareja sobre nuevas experiencias", body: "El mejor momento para hablar de fantasías o de incorporar algo nuevo no es en pleno encuentro, sino en un momento tranquilo, sin prisa. Empieza por lo que ya disfrutan juntos antes de proponer algo nuevo, y plantea la idea desde la curiosidad, no como una exigencia. Acordar una palabra o gesto para pausar en cualquier momento ayuda a que ambos se sientan seguros para explorar. Si algo no se siente bien, está perfectamente bien parar o cambiar de plan." },
-  { cat: "Bienestar", title: "Consentimiento: la base de todo", body: "El consentimiento no es un trámite de una sola vez: es una conversación continua que puede cambiar en cualquier momento, incluso a mitad de un encuentro. Preguntar '¿estás bien?' o '¿quieres seguir?' no interrumpe el momento, lo hace más seguro y también más placentero para ambas personas. Esto aplica sin importar cuánto tiempo lleven juntos. Un sí entusiasta es siempre mejor que la simple ausencia de un no." },
-  { cat: "Bienestar", title: "Mitos comunes sobre el placer que puedes dejar atrás", body: "Usar juguetes no reemplaza a una pareja ni indica que algo 'falta' en la relación: es simplemente otra forma de explorar el placer, y tampoco generan dependencia física. Otro mito frecuente es pensar que el placer femenino depende solo de la penetración, cuando el clítoris suele ser protagonista en la mayoría de los casos. Y no existe una frecuencia 'normal' de deseo: lo válido es lo que funcione para ti y, si aplica, para tu pareja." }
+  { cat: "Primeros pasos", icon: "✨", title: "Cómo elegir tu primer juguete",
+    intro: "No hay una única forma correcta de empezar. Estas cuatro pistas te ahorran dudas.",
+    points: [
+      ["Empieza por fuera", "Una bala o un vibrador pequeño de uso externo es fácil de controlar y no requiere penetración."],
+      ["Piensa en la sensación", "¿Te llama más la vibración, la presión o la textura? Parte de ahí."],
+      ["Mira el material", "La silicona, el vidrio y el acero no son porosos: se limpian fácil y duran más."],
+      ["Ve a tu ritmo", "Usa lubricante, empieza con la intensidad más baja y para si algo incomoda."]
+    ],
+    go: { text: "Hacer el test" } },
+  { cat: "Primeros pasos", icon: "💧", title: "Lubricante: cuál usar y con qué",
+    intro: "Reduce la fricción y hace todo más cómodo. La clave es combinarlo bien.",
+    points: [
+      ["A base de agua", "El más versátil: sirve con preservativos de látex y con todos los juguetes. Si se seca, agrega un poco más."],
+      ["De silicona", "Dura más, incluso bajo el agua, pero puede dañar los juguetes de silicona."],
+      ["Aceites y cremas corporales", "No los uses con preservativos de látex: pueden romperlos."],
+      ["Si tu piel es sensible", "Prueba antes una gota en el antebrazo y elige fórmulas sin fragancia."]
+    ],
+    go: { text: "Ver lubricantes", cat: "Lubricantes Íntimos" } },
+  { cat: "Primeros pasos", icon: "🌙", title: "Juego anal: empezar con calma",
+    intro: "Con paciencia y mucho lubricante puede ser cómodo. El dolor siempre es señal de parar.",
+    points: [
+      ["Lubricante de sobra", "Esta zona no lubrica sola: aplica bastante y repite cuando haga falta."],
+      ["Siempre con base ancha", "Usa solo juguetes con base o tope. Sin ella pueden irse hacia adentro y terminar en urgencias."],
+      ["De menos a más", "Empieza por la talla más pequeña y sube solo cuando ya sea cómoda."],
+      ["No pases directo a la vagina", "Lava el juguete o cambia el preservativo antes, para evitar infecciones."],
+      ["Ojo con los desensibilizantes", "Al sentir menos es más fácil lastimarse: usa poco y ve aún más despacio."]
+    ],
+    go: { text: "Ver plugs", cat: "Plugs Anales" } },
+  { cat: "Cuidado", icon: "🫧", title: "Cómo limpiar y guardar tus juguetes",
+    intro: "Un minuto de cuidado antes y después de cada uso.",
+    points: [
+      ["Lava siempre", "Agua tibia y jabón neutro. Enjuaga bien y seca por completo."],
+      ["Si tiene motor", "Revisa si se puede sumergir. Si no, límpialo con un paño húmedo sin mojar la entrada de carga."],
+      ["TPE y materiales muy blandos", "Son porosos: lávalos apenas termines, sécalos muy bien y, si se insertan, úsalos con preservativo."],
+      ["Para compartir", "Cambia el preservativo del juguete al pasar de una persona a otra."],
+      ["Guárdalos aparte", "Secos, cada uno en su bolsa y sin que se toquen entre sí."]
+    ] },
+  { cat: "Cuidado", icon: "🌿", title: "Higiene íntima sin complicaciones",
+    intro: "La vagina se limpia sola. Lo que se lava es la vulva, es decir, la parte de afuera.",
+    points: [
+      ["Solo por fuera", "Agua o un jabón suave. Las duchas vaginales alteran el equilibrio natural."],
+      ["De adelante hacia atrás", "Al lavarte y al secarte, para no llevar bacterias hacia la vagina."],
+      ["Si tienes pene", "Lava con suavidad debajo del prepucio, enjuaga y seca."],
+      ["Ropa que respire", "Prefiere el algodón y cámbiate pronto la ropa húmeda o sudada."]
+    ],
+    note: "Picazón, ardor o un cambio de olor o color no se tapan con jabón ni perfume: consulta a un profesional de la salud.",
+    go: { text: "Ver higiene y cuidado", cat: "Bienestar Íntimo", sub: "Higiene y cuidado" } },
+  { cat: "Bienestar íntimo", icon: "🌷", title: "Copa y disco menstrual: cómo empezar",
+    intro: "Recogen el flujo en lugar de absorberlo, y se lavan y reutilizan durante años.",
+    points: [
+      ["Elige tu talla", "En las copas UVA: 0 para tu primera copa; A para flujo moderado, sin parto vaginal o antes de los 30; B para flujo abundante, después de un parto vaginal o desde los 30."],
+      ["Esteriliza en cada ciclo", "Hiérvela unos minutos cubierta de agua, o usa un esterilizador, antes de empezar y al terminar."],
+      ["Vacíala a tiempo", "Máximo cada 12 horas, y antes si tu flujo es abundante."],
+      ["Para retirarla", "Con las manos limpias, aprieta la base hasta soltar el vacío. No tires solo del jalador."],
+      ["No protegen", "Ni la copa ni el disco evitan embarazos o infecciones."]
+    ],
+    note: "Si usas DIU, pregunta antes en tu consulta de ginecología. Si aparecen fiebre alta, mareo o brote en la piel mientras la usas, retírala y busca atención médica de inmediato.",
+    go: { text: "Ver copas y discos", cat: "Bienestar Íntimo", sub: "Ciclo menstrual" } },
+  { cat: "Bienestar íntimo", icon: "💪", title: "Suelo pélvico: cómo ejercitarlo",
+    intro: "Son los músculos que sostienen la vejiga y el intestino. Fortalecerlos ayuda a controlar los escapes de orina y puede mejorar las sensaciones.",
+    points: [
+      ["Encuéntralos", "Aprieta como si aguantaras un gas, sin meter la barriga ni contener la respiración."],
+      ["Contracciones largas", "Sostén hasta 10 segundos, descansa lo mismo y repite hasta 10 veces."],
+      ["Contracciones cortas", "Después haz 10 rápidas, soltando del todo entre una y otra."],
+      ["Sé constante", "Tres veces al día. Los cambios se notan en semanas, no en días."],
+      ["Con bolas Kegel", "Empieza por la más liviana, con lubricante a base de agua y por pocos minutos."]
+    ],
+    note: "Si sientes dolor, o en caso de embarazo, posparto o cirugía reciente, consulta primero con fisioterapia de suelo pélvico.",
+    go: { text: "Ver suelo pélvico", cat: "Bienestar Íntimo", sub: "Suelo pélvico" } },
+  { cat: "Bienestar íntimo", icon: "💡", title: "Mitos del placer que puedes dejar atrás",
+    intro: "Cinco ideas que se repiten mucho y no son ciertas.",
+    points: [
+      ["«Los juguetes reemplazan a la pareja»", "Son otra forma de explorar, a solas o en compañía."],
+      ["«Crean dependencia»", "No causan adicción física. Si notas menos sensibilidad, un descanso basta para recuperarla."],
+      ["«Todo depende de la penetración»", "Para la mayoría de las mujeres, el clítoris es el protagonista."],
+      ["«Necesitar lubricante es mala señal»", "La lubricación cambia con el estrés, las hormonas o algunos medicamentos. Usarlo es cuidarse."],
+      ["«Hay una frecuencia normal»", "No existe un número correcto: vale lo que funcione para ti."]
+    ] },
+  { cat: "Pareja", icon: "💬", title: "Cómo proponerle algo nuevo a tu pareja",
+    intro: "Hablarlo antes hace que todo fluya mejor después.",
+    points: [
+      ["Elige un momento tranquilo", "Mejor fuera de la cama y sin prisa."],
+      ["Empieza por lo que ya les gusta", "Cuenta la idea desde la curiosidad, no como un reclamo."],
+      ["Acuerden sus límites", "Qué sí, qué no y qué tal vez. Una palabra para parar ayuda mucho."],
+      ["Escucha la respuesta", "Un «no» o un «todavía no» también son respuestas válidas."]
+    ],
+    go: { text: "Ver combos", cat: "Combos" } },
+  { cat: "Pareja", icon: "🤝", title: "Consentimiento: la base de todo",
+    intro: "No es un permiso de una sola vez: es una conversación que sigue abierta todo el tiempo.",
+    points: [
+      ["Se puede cambiar de idea", "En cualquier momento, incluso a mitad de un encuentro."],
+      ["Preguntar no corta la magia", "Un «¿te gusta?» o «¿seguimos?» lo hace más seguro y más placentero."],
+      ["El silencio no es un sí", "Tampoco hay consentimiento si la persona cede por presión, está dormida o ha bebido demasiado."],
+      ["Aplica siempre", "Sin importar cuánto tiempo lleven juntos."]
+    ],
+    note: "En Colombia, la Línea 155 orienta gratis y a toda hora a mujeres víctimas de violencia. En una emergencia, marca el 123." }
 ];
 
 const learnOverlay = document.getElementById("learnOverlay");
 const learnModal = document.getElementById("learnModal");
 const learnClose = document.getElementById("learnClose");
 const learnBody = document.getElementById("learnBody");
-let learnFilter = "Todos";
-
-function renderLearn() {
-  const cats = ["Todos", ...new Set(LEARN_ARTICLES.map(a => a.cat))];
-  const filtered = learnFilter === "Todos" ? LEARN_ARTICLES : LEARN_ARTICLES.filter(a => a.cat === learnFilter);
-  learnBody.innerHTML = `
-    <div class="learn-intro">
-      <div class="quiz-mascot">${MASCOT_CREAM}</div>
-      <p>Información clara y sin tabúes para explorar con confianza. Toca una guía para leerla.</p>
+learnBody.innerHTML = `
+  <div class="learn-intro">
+    <div class="quiz-mascot">${MASCOT_CREAM}</div>
+    <p>Guías cortas, claras y sin tabúes. Toca una para leerla.</p>
+  </div>
+  <div class="learn-filters">${["Todas", ...new Set(LEARN_ARTICLES.map(a => a.cat))].map((c, i) => `<button type="button" class="chip${i ? "" : " active"}" data-learn-filter="${c}">${c}</button>`).join("")}</div>
+  ${LEARN_ARTICLES.map((a, i) => `
+  <details class="learn-article" data-cat="${a.cat}">
+    <summary class="learn-article-header">
+      <span class="learn-article-icon" aria-hidden="true">${a.icon}</span>
+      <div class="learn-article-title"><span class="learn-article-tag">${a.cat}</span><h4>${a.title}</h4></div>
+      <span class="learn-article-chevron"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 9l6 6 6-6"/></svg></span>
+    </summary>
+    <div class="learn-article-body">
+      <p>${a.intro}</p>
+      <ul>${a.points.map(([lead, text]) => `<li><strong>${lead}</strong>${text}</li>`).join("")}</ul>
+      ${a.note ? `<p class="learn-note">${a.note}</p>` : ""}
+      ${a.go ? `<button type="button" class="btn btn-primary" data-learn-go="${i}">${a.go.text}</button>` : ""}
     </div>
-    <div class="learn-filters">
-      ${cats.map(c => `<button type="button" class="chip${c === learnFilter ? " active" : ""}" data-learn-filter="${c}">${c}</button>`).join("")}
-    </div>
-    <div class="learn-articles">
-      ${filtered.map(a => `
-        <details class="learn-article">
-          <summary class="learn-article-header">
-            <div class="learn-article-title"><span class="learn-article-tag">${a.cat}</span><h4>${a.title}</h4></div>
-            <span class="learn-article-chevron"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 9l6 6 6-6"/></svg></span>
-          </summary>
-          <p class="learn-article-body">${a.body}</p>
-        </details>`).join("")}
-    </div>`;
-}
+  </details>`).join("")}
+  <p class="learn-foot">Esta información es general y no reemplaza una consulta médica.</p>`;
 
 learnBody.addEventListener("click", e => {
-  const filterBtn = e.target.closest("[data-learn-filter]");
-  if (filterBtn) { learnFilter = filterBtn.dataset.learnFilter; renderLearn(); }
+  const chip = e.target.closest("[data-learn-filter]");
+  if (chip) {
+    const cat = chip.dataset.learnFilter;
+    learnBody.querySelectorAll(".chip").forEach(c => c.classList.toggle("active", c === chip));
+    learnBody.querySelectorAll(".learn-article").forEach(a => { a.hidden = cat !== "Todas" && a.dataset.cat !== cat; });
+  }
+  const goBtn = e.target.closest("[data-learn-go]");
+  if (goBtn) {
+    const { cat, sub } = LEARN_ARTICLES[goBtn.dataset.learnGo].go;
+    closeLearn();
+    if (cat) showCategory(cat, sub); else openQuiz();
+  }
 });
 
-function openLearn() {
-  learnFilter = "Todos";
-  renderLearn();
-  setPanel(learnModal, learnOverlay, true);
-}
+function openLearn() { setPanel(learnModal, learnOverlay, true); }
 function closeLearn() { setPanel(learnModal, learnOverlay, false); }
 document.getElementById("openLearnBtn").addEventListener("click", openLearn);
 learnClose.addEventListener("click", closeLearn);
@@ -2148,12 +2362,7 @@ checkoutForm.addEventListener("submit", e => {
   if (note) lines.push(`*Nota:* ${note}`);
   lines.push("");
   lines.push("*Productos:*");
-  cart.forEach((i, idx) => {
-    const p = findProduct(i.sku);
-    if (!p) return;
-    lines.push(`${idx + 1}. ${p.name}${p.size ? " (" + p.size + ")" : ""} x${i.qty} — ${money(p.price * i.qty)}`);
-    if (p.items) lines.push(`   Incluye: ${p.items.map(it => it.name).join(", ")}`);
-  });
+  lines.push(...orderLines());
   lines.push("");
   lines.push(`*Total: ${money(cartTotal())}*`);
 
