@@ -33,6 +33,10 @@ for (const p of products.filter(p => p.items)) {
 
 for (const p of products) assert(p.price > 0 && Number.isInteger(p.price), `${p.name}: precio inválido`);
 
+// --- Descuentos: ninguno pasa del 20 % (un cero de menos se nota aquí) ---
+const onSale = products.filter(p => p.oldPrice && !p.items);
+for (const p of onSale) assert(p.price < p.oldPrice && p.price >= p.oldPrice * 0.8, `${p.name}: revisa el descuento, ${p.oldPrice} → ${p.price}`);
+
 // --- Por encargo ---
 const onOrder = products.filter(isOnOrder);
 assert(onOrder.length, "No hay productos por encargo");
@@ -86,4 +90,4 @@ let paths = 0;
 })({}, 0);
 
 const out = products.filter(isSoldOut).map(p => p.name);
-console.log(`Todo bien: ${products.length} productos (${onOrder.length} por encargo), ${LEARN_ARTICLES.length} guías, ${paths} rutas del test revisadas.\nAgotados (${out.length}): ${out.join(", ")}`);
+console.log(`Todo bien: ${products.length} productos (${onOrder.length} por encargo, ${onSale.length} con descuento), ${LEARN_ARTICLES.length} guías, ${paths} rutas del test revisadas.\nAgotados (${out.length}): ${out.join(", ")}`);
